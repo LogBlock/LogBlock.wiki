@@ -1,0 +1,36 @@
+*Before Installation:*
+
+* Make sure, you have access to a MySQL server, either a local one, or a remote one with remote access. One database is enough. Know the IP/domain/port, user name, password and database name.
+* Know the names of the worlds you want to log. The name of a world is equal to the folder where it is saved.
+* A bit knowledge about http://en.wikipedia.org/wiki/YAML[YAML syntax] wouldn't be amiss.
+
+*Installation:*
+
+. Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put the LogBlock.jar in the `plugins/` folder.
+. Either start LogBlock to auto create the config (there will be lots of error code, don't worry), or download the default config and place it at `plugins/LogBlock/config.yml`.
+. Open the `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described http://diddiz.insane-architects.net/logblock.php#configuration[here]), but at first only a few are important:
+* `url: jdbc:mysql://localhost:3306/db` +
+Replace `db` with the actual name of your db. A database like `minecraft` would make sense, if you are free to choose a name. +
+Replace `3306` with correct port if you aren't using the standard port. I would always recommend to use the standard port. +
+Replace `localhost` with the IP/domain of your MySQL server if you are using a different machine.
+* `username: user` +
+Replace `user` with the actual user name for the database. Although you can, you should always try to avoid to use the root user.
+* `password: pass` +
+Replace `pass` with the actual password of the MySQL user you defined as username. Again, you should avoid using no password.
+* `logExplosions: false`, `logFire: false`, `logSignTexts: false`, `logChestAccess: false`, `logLeavesDecay: false` +
+Replace `false` with `true`, if you want to log one ore more of these additional features. I would recommend to enable all, except leaves decay, since leaves decay results in a lot of log.
+* And last:
+```yaml
+worldNames:
+- world
+- hell
+worldTables:
+- lb-main
+- lb-hell
+```
+List under `worldNames` all worlds you want to log. LogBlock logs each world in a different table, so you have to specify in which table a world should be logged. In the default example above, all actions from `world` would go into table `lb-main`. Amongst other things, this allows you have multiple minecraft servers with a world `world` logging into the same db. The count of entries in `worldNames` has to be equal to the count of entries in `worldTables`.
+. Copy the whole content from the `config.yml` and check it for validity with a http://yaml-online-parser.appspot.com/[YAML parser].
+. Either start LogBlock again to auto create the tables, or manually create them from the http://diddiz.insane-architects.net/download/LogBlock/tables.sql[sql file]. +
+Additional note for large servers: +
+To keep the database small, shorter data types are used where possible. This results in some restrictions: By default, maps with a radius larger than 32,767 blocks or more than 65,536 players aren't supported. But this isn't hardcoded, so you can change the columns `x`, `z` and `playerid` from `SMALLINT` to `MEDIUMINT` (radius of 8,388,607 resp. 16,777,215 players) or even to `INT` (radius of 2,147,483,647 resp. 4,294,967,295 players). The data types of the columns aren't depending on each other.
+. Restart your server. LogBlock should propably work. In case it doesn't, consult the http://diddiz.insane-architects.net/logblock.php#faq[FAQ] or ask in the http://forums.bukkit.org/threads/4543/[bukkit forum].
