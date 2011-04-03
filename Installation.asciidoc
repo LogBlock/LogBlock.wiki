@@ -2,6 +2,7 @@
 
 * Make sure, you have access to a MySQL server, either a local one, or a remote one with remote access. One database is enough. Know the IP/domain/port, user name, password and database name.
 * Know the names of the worlds you want to log. The name of a world is equal to the folder where it is saved.
+* Know how to execute SQL queries.
 * A bit knowledge about http://en.wikipedia.org/wiki/YAML[YAML syntax] wouldn't be amiss.
 
 *Installation:*
