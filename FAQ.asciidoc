@@ -1,4 +1,4 @@
-*I got an error: "[LogBlock] SQL exception [...]: Unknown database '[...]'"!*
+*I got an error: "com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database 'db'"!*
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
 
 *I got an error: "[LogBlock] Exception while creation database connection java.lang.ClassNotFoundException: com.mysql.jdbc.Driver"!*
