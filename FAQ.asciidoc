@@ -30,3 +30,11 @@ This feature is planned, but bukkit doesn't provide the hooks at the moment.
 
 *I downloaden the LogBlock.zip, but it contains no jar, only many class files!*
 Some browser (Internes Explorer) messes up downloaded jars. Use another browser and no auto extraction tools.
+
+*Is it possible to add SQLite support?*
+I won't exclude that, but there are more important things at the moment.
+
+*It says something like 'Undid 224 of 287 changes (o errors, 0 blacklist collisions)' - it never does it all.*
+The 'missing' changes are blocks thar have been modified later by another player.
+E.g. I destroy a wood block, and soneone places cobble later.
+When I rollback my changes, LB expects air there, but now is there cobble, so LB don't respawns the wood to avoid destroying of someones buildings, only because he build there, where a griefer did something.
