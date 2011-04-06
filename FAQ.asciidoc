@@ -1,4 +1,4 @@
-*I got an error: "com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database 'db'"!* +
+*I got an error: "com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database "db""!* +
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
 
 *I got an error: "[LogBlock] Exception while creation database connection java.lang.ClassNotFoundException: com.mysql.jdbc.Driver"!* +
@@ -34,7 +34,7 @@ Some browser (Internes Explorer) messes up downloaded jars. Use another browser 
 *Is it possible to add SQLite support?*
 I won't exclude that, but there are more important things at the moment.
 
-*It says something like 'Undid 224 of 287 changes (o errors, 0 blacklist collisions)' - it never does it all.*
+*It says something like "Undid 224 of 287 changes (o errors, 0 blacklist collisions)" - it never does it all.*
 The 'missing' changes are blocks thar have been modified later by another player.
 E.g. I destroy a wood block, and soneone places cobble later.
 When I rollback my changes, LB expects air there, but now is there cobble, so LB don't respawns the wood to avoid destroying of someones buildings, only because he build there, where a griefer did something.
