@@ -10,26 +10,28 @@
 . Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put the LogBlock.jar in the `plugins/` folder.
 . Either start LogBlock to auto create the config (there will be lots of error code, don't worry), or download the default config and place it at `plugins/LogBlock/config.yml`.
 . Open the `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described http://diddiz.insane-architects.net/logblock.php#configuration[here]), but at first only a few are important:
-* `url: jdbc:mysql://localhost:3306/db` +
-Replace `db` with the actual name of your db. A database like `minecraft` would make sense, if you are free to choose a name. +
-Replace `3306` with correct port if you aren't using the standard port. I would always recommend to use the standard port. +
+* `host: localhost` +
 Replace `localhost` with the IP/domain of your MySQL server if you are using a different machine.
-* `username: user` +
-Replace `user` with the actual user name for the database. Although you can, you should always try to avoid to use the root user.
+* `port: 3306t` +
+Set the correct port if you aren't using the standard port. I would always recommend to use the standard port. +
+* `database: minecraft` +
+Set the name of your database. A database like `minecraft` would make sense, if you are free to choose a name. +
+* `user: username` +
+Set the actual user name for the database. Although you can, you should always try to avoid to use the root user.
 * `password: pass` +
-Replace `pass` with the actual password of the MySQL user you defined as username. Again, you should avoid using no password.
-* `logExplosions: false`, `logFire: false`, `logSignTexts: false`, `logChestAccess: false`, `logLeavesDecay: false` +
-Replace `false` with `true`, if you want to log one ore more of these additional features. I would recommend to enable all, except leaves decay, since leaves decay results in a lot of log.
+Set the actual password of the MySQL user you defined as username. Again, you should avoid using no password.
+* logging: +
+Enable the things you want to log. I would advise to log everything except leaves decay.
 * And last:
 ```yaml
-worldNames:
+loggedWorlds:
 - world
 - hell
-worldTables:
+tables:
 - lb-main
 - lb-hell
 ```
-List under `worldNames` all worlds you want to log. LogBlock logs each world in a different table, so you have to specify in which table a world should be logged. In the default example above, all actions from `world` would go into table `lb-main`. Amongst other things, this allows you have multiple minecraft servers with a world `world` logging into the same db. The count of entries in `worldNames` has to be equal to the count of entries in `worldTables`.
+List under `loggedWorlds` all worlds you want to log. LogBlock logs each world in a different table, so you have to specify in which table a world should be logged. In the default example above, all actions from `world` would go into table `lb-main`. Amongst other things, this allows you have multiple minecraft servers with a world `world` logging into the same db. The count of entries in `loggedWorlds` has to be equal to the count of entries in `tablesables`.
 . Copy the whole content from the `config.yml` and check it for validity with a http://yaml-online-parser.appspot.com/[YAML parser].
 . Either start LogBlock again to auto create the tables, or manually create them from the http://diddiz.insane-architects.net/download/LogBlock/tables.sql[sql file]. +
 Additional note for large servers: +
