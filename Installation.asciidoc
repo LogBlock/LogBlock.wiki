@@ -12,7 +12,7 @@
 . Open the `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described http://diddiz.insane-architects.net/logblock.php#configuration[here]), but at first only a few are important:
 * `host: localhost` +
 Replace `localhost` with the IP/domain of your MySQL server if you are using a different machine.
-* `port: 3306t` +
+* `port: 3306` +
 Set the correct port if you aren't using the standard port. I would always recommend to use the standard port. +
 * `database: minecraft` +
 Set the name of your database. A database like `minecraft` would make sense, if you are free to choose a name. +
