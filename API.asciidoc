@@ -1,0 +1,34 @@
+*How to hook into LogBock*
+
+Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE.
+
+You need the following imports:
+```
+import de.diddiz.LogBlock.Consumer;
+import de.diddiz.LogBlock.LogBlock;
+```
+
+Then, you have to declare a local variable for the consumer:
+```
+public class MyPlugin extends JavaPlugin
+{
+	private Consumer lbconsumer = null;
+[...]
+```
+
+Next is to get an instance of the consumer:
+```
+@Override
+public void onEnable() {
+	if (getServer().getPluginManager().getPlugin("LogBlock") != null)
+		lbconsumer = ((LogBlock)getServer().getPluginManager().getPlugin("LogBlock")).getConsumer();
+[...]
+```
+
+Now you can queue blocks from everywhere in your code (for example):
+```
+lbconsumer.queueBlockBreak(event.getPlayer().getName(), event.getClickedBlock().getState());
+```
+
+To get a list of all queue methods have a look at the javadoc: +
+[[http://diddiz.insane-architects.net/LogBlock/doc/de/diddiz/LogBlock/Consumer.html#method_summary]]
