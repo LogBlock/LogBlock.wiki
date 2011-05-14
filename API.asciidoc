@@ -3,13 +3,13 @@
 Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE.
 
 You need the following imports:
-```
+```java
 import de.diddiz.LogBlock.Consumer;
 import de.diddiz.LogBlock.LogBlock;
 ```
 
 Then, you have to declare a local variable for the consumer:
-```
+```java
 public class MyPlugin extends JavaPlugin
 {
 	private Consumer lbconsumer = null;
@@ -17,7 +17,7 @@ public class MyPlugin extends JavaPlugin
 ```
 
 Next is to get an instance of the consumer:
-```
+```java
 @Override
 public void onEnable() {
 	if (getServer().getPluginManager().getPlugin("LogBlock") != null)
@@ -26,7 +26,7 @@ public void onEnable() {
 ```
 
 Now you can queue blocks from everywhere in your code (for example):
-```
+```java
 lbconsumer.queueBlockBreak(event.getPlayer().getName(), event.getClickedBlock().getState());
 ```
 
