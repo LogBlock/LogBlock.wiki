@@ -1,3 +1,5 @@
+All commands are also accessible by console, except all tool commands, /lb tp and /lb hide, which doesn't make any sense for console.
+
 * *`/lb help`* +
 Ingame help
 * *`/lb params`* +
