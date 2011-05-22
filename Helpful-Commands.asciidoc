@@ -1,0 +1,6 @@
+* *`/lb tp block fire created`* +
+Teleports you to the last started fire.
+* *`/lb block fire created sum p`* +
+Lists all players who started a fire
+
+May be extended :)
