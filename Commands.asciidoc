@@ -1,4 +1,4 @@
-All commands are also accessible by console, except all tool commands, /lb tp and /lb hide, which doesn't make any sense for console.
+All commands are also accessible by console, except all tool commands, /lb tp and /lb hide, which doesn't make any sense for console. `[params]` stands for a list of [[Params]].
 
 * *`/lb help`* +
 Ingame help
@@ -12,25 +12,25 @@ List of all LB related permissions you have
 Gives the lookup tool (default woodpickaxe)
 * *`/lb tool [on|off]`* +
 Toggles whether the tool is enabled or not
-* *`/lb tool <params>`* +
+* *`/lb tool [params]`* +
 Binds a new query to the tool. This affects only you and works until server reload/restart.
 * *`/lb toolblock`* +
 Gives the block lookup tool (default bedrock)
 * *`/lb toolblock [on|off]`* +
 Toggles whether the tool block is enabled or not
-* *`/lb toolblock <params>`* +
+* *`/lb toolblock [params]`* +
 Binds a new query to the tool. This affects only you and works until server reload/restart.
-* *`/lb lookup <params>`, `/lb <params>`* +
+* *`/lb lookup [params]`, `/lb [params]`* +
 Shows you the result of a query.
-* *`/lb writelogfile <params>`* +
+* *`/lb writelogfile [params]`* +
 Write the result of a query into a log file to "/plugins/LogBlock/log". The layout is similar to the message from the wood pickaxe. If no results were found, the log file will be empty
-* *`/lb tp <params>`* +
+* *`/lb tp [params]`* +
 Teleports you to the location of a block change. E.g. `/lb tp player diddiz` teleports you to the last blockchange of player diddiz.
-* *`/lb rollback <params>`, `/lb undo <params>`, `/lb rb`* +
+* *`/lb rollback [params]`, `/lb undo [params]`, `/lb rb [params]`* +
 Rolls back block changes.
-* *`/lb redo <params>`* +
+* *`/lb redo [params]`* +
 Redoes block changes, counterpart of rollback.
-* *`/lb clearlog <params>`* +
+* *`/lb clearlog [params]`* +
 Deletes the log. Cannot be undone, except you have dumpDeletedLog enabled and import the dump. It's highly recommended to do a lookup first, and call `/lb clearlog last` to avoid deleting accidentally wrong log.
 * *`/lb hide`* +
 Toggles hiding. No actions from a hidden player will be logged! Be careful!
