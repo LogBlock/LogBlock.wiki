@@ -1,0 +1,21 @@
+Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection arent available. You can escape a word which would normally be catched as keyword using doubleticks (`"`), e.g. `/lb world "world"`
+
+* *`player [name1] <name2> <name3> ...`* +
+To look after one or more players, also environment players like `Fire` or `LavaFlow`
+* *`area <radius>`* +
+To only look after near block changes. The area has a square shape. If no radius is specified, the default radius will be used (`lookup.defaultDist`).
+* *`selection`, `sel`* +
+To look only inside the current WorldEdit selection. Works only for cuboid selections.
+* *`block [type1] <type2> <type3> ...`, `type [type1] <type2> <type3> ...`* +
+To look only for certain block typed
+* *`created`, `destroyed`* +
+To look only for block creations/breaks
+* *`che`* +
+
+    time, since - suppoorts the current time format "5 minutes", a date maybe "12.04.11", a time like "12:05:00", a date time like "12.04.1112:05:00", or even the BB time format "7d5h6m"
+    before - same parameters as time
+    limit - how many rows to show
+    sum - none, players, blocks - the summarization like current area or play command
+    world - will allow lookup, rollback commands from console or a different world
+    asc, desc - change the order of displayed log
+    last - stands for all parameters of the last command
