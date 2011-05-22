@@ -4,3 +4,6 @@ Welcome to the LogBlock wiki!
 * [[Configuration]]
 * [[FAQ]]
 * [[API]]
+* [[Commands]]
+* [[Params]]
+* [[Helpful Commands]]
