@@ -1,9 +1,19 @@
+* *`logblock.*`* +
+Allows all LogBlock related commands. Be careful!
 * *`logblock.tool`* +
-Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required.
+Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
 * *`logblock.toolblock`* +
-Allows using the tool block (the bedrock block) with default query (`toolBlockQuery` in config). To set a custom query `logblock.lookup` permissions is required.
+Allows using the tool block (the bedrock block) with default query (`toolBlockQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
 * *`logblock.lookup`* +
-
+Grants acccess to `/lb lookup` commands and allows defining custom tool queries. No risk, besides players can spam the server with expensive queries.
 * *`logblock.rollback`* +
+Allows rollback, redo and writelogfile commands.
 * *`logblock.clearlog`* +
+`Allows to use `/lb clearlog`. Be careful!
 * *`logblock.hide`* +
+Allows to hide. Be careful!
+* *`logblock.tp`* +
+Allows to hide. Be careful!
+Allows to use `/lb tp`.
+* *`logblock.me`* +
+Allows to see oneselfs stats with `/lb me`. Harmless, everyone can have this.
