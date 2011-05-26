@@ -1,0 +1,9 @@
+* *`logblock.tool`* +
+Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required.
+* *`logblock.toolblock`* +
+Allows using the tool block (the bedrock block) with default query (`toolBlockQuery` in config). To set a custom query `logblock.lookup` permissions is required.
+* *`logblock.lookup`* +
+
+* *`logblock.rollback`* +
+* *`logblock.clearlog`* +
+* *`logblock.hide`* +
