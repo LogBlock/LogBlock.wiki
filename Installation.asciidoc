@@ -1,3 +1,9 @@
+*Other LogBlock Install Tutorials*
+
+* [[http://www.youtube.com/watch?v=-EjoO_ZuU4g]] _(german, 27 min, LB v0.15, explains free mysql hoster very good)_
+* [[http://www.youtube.com/watch?v=5KEG8-S8sNo]] _(german, 25 min, LB v0.15b)_
+* [[http://www.youtube.com/watch?v=rBKkrsKQYow]] _(german, 22 min, LB v0.14)_
+
 *Before Installation:*
 
 * Make sure, you have access to a MySQL server, either a local one, or a remote one with remote access. One database is enough. Know the IP/domain/port, user name, password and database name.
