@@ -20,8 +20,9 @@ Next is to get an instance of the consumer:
 ```java
 @Override
 public void onEnable() {
-	if (getServer().getPluginManager().getPlugin("LogBlock") != null)
-		lbconsumer = ((LogBlock)getServer().getPluginManager().getPlugin("LogBlock")).getConsumer();
+	final PluginManager pm = getServer().getPluginManager();
+	if (pm.getPlugin("LogBlock") != null)
+		lbconsumer = ((LogBlock)pm.getPlugin("LogBlock")).getConsumer();
 [...]
 ```
 
