@@ -1,6 +1,6 @@
 *How to hook into LogBock*
 
-Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE.
+Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jat to the build path.
 
 You need the following imports:
 ```java
@@ -21,8 +21,9 @@ Next is to get an instance of the consumer:
 @Override
 public void onEnable() {
 	final PluginManager pm = getServer().getPluginManager();
-	if (pm.getPlugin("LogBlock") != null)
-		lbconsumer = ((LogBlock)pm.getPlugin("LogBlock")).getConsumer();
+	final Plugin plugin = pm.getPlugin("LogBlock");
+	if (plugin != null)
+		lbconsumer = ((LogBlock)plugin).getConsumer();
 [...]
 ```
 
