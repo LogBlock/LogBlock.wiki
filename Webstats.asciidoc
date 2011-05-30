@@ -1,0 +1,287 @@
+== Examples:
+* http://insane-architects.net/?page=lbstats[insane-architects.net]
+
+_If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
+
+== Sourcecode:
+=== Basic Example:
+It's a very easy thing to show you players some statistics on your webpage. You basically need only a website with php and access to the logblock database. And some knowledge about php. The code below shows a table with all players and their block changes. The layout isn't nice at all, but it shows the basic framework: http://h5.abload.de/img/lbstats28kg.png[(preview)]
+```php
+<?php
+	$verbindung = mysql_connect('%host%', '%mysqluser%' , %mysqlpassword%') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
+	$db_select = @mysql_select_db('%databse%');
+	$result = mysql_query ('SELECT playername, SUM(created) AS created, SUM(destroyed) AS destroyed FROM ((SELECT playerid, count(type) AS created, 0 AS destroyed FROM `lb-main` WHERE type > 0 AND type != replaced GROUP BY playerid) UNION (SELECT playerid, 0 AS created, count(replaced) AS destroyed FROM `lb-main` WHERE replaced > 0 AND type != replaced GROUP BY playerid)) AS t INNER JOIN `lb-players` USING (playerid) GROUP BY playerid ORDER BY SUM(created) + SUM(destroyed) DESC');
+	echo '<table style="margin-left:auto; margin-right:auto; font-size:1.2em;"><tr><td></td><td><b>Player</b></td><td><b>Created</b></td><td><b>Destroyed</b></td></tr>';
+	if (mysql_num_rows($result) > 0) {
+		$counter = 0;
+		while ($row = mysql_fetch_row($result)) {
+			$counter++;
+			echo '<tr><td><b>' . $counter . '.</b></td><td>' . $row[0] . '</a></td><td>' . number_format($row[1], 0, ',', '.') . '</td><td>' . number_format($row[2], 0, ',', '.') . '</td></tr>';
+		}
+	} else
+		echo '<tr><td><i>none</i></td></tr>';
+	echo '</table>';
+	$pContent->GetString($text);
+?>
+```
+
+=== insane-architecs.net:
+I use fo myself an extended version of the example. It supports different times and only to look after a specific player. I alsoadded a simple flood protection: http://insane-architects.net/?page=lbstats[(preview)]
+
+lbstats.php:
+```php
+<?php
+	$timeSinceLastCall = round((microtime(true) - $_SESSION['lastquery']) * 1000, 2);
+	if ($timeSinceLastCall  < 10000)
+		$pContent->GetString('Deine letzte Datenbankabfrage ist weniger als 10 Sekunden her, du musst noch ' . round((10000 - $timeSinceLastCall) / 1000, 2) . 's warten.<br><br><a href="?' . $_SERVER['QUERY_STRING'] . '">Weiter</a>');
+	else {
+		$verbindung = mysql_connect('%host%', '%mysqluser%' , %mysqlpassword%') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
+		$db_select = @mysql_select_db('%databse%');
+		$dateClause = '';
+		if (isset($_GET['lastHour']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 HOUR) ';
+		elseif (isset($_GET['lastDay']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 DAY) ';
+		elseif (isset($_GET['lastWeek']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 WEEK) ';
+		elseif (isset($_GET['lastMonth']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 MONTH) ';
+		$result = mysql_query ('SELECT playername, SUM(created) AS created, SUM(destroyed) AS destroyed FROM ((SELECT playerid, count(type) AS created, 0 AS destroyed FROM `lb-main` WHERE type > 0 AND type != replaced ' . $dateClause . 'GROUP BY playerid) UNION (SELECT playerid, 0 AS created, count(replaced) AS destroyed FROM `lb-main` WHERE replaced > 0 AND type != replaced ' . $dateClause . 'GROUP BY playerid)) AS t INNER JOIN `lb-players` USING (playerid) GROUP BY playerid ORDER BY SUM(created) + SUM(destroyed) DESC');
+		$text = '<table style="margin-left:auto; margin-right:auto; font-size:1.2em;"><caption><h1>Blockchanges pro Spieler<br><input type="button" value="Gesamt" onclick="location=\'?page=lbstats\'"><input type="button" value="Letzte Stunde" onclick="location=\'?page=lbstats&lastHour=1\'"><input type="button" value="Letzter Tag" onclick="location=\'?page=lbstats&lastDay=1\'"><input type="button" value="Letzte Woche" onclick="location=\'?page=lbstats&lastWeek=1\'"><input type="button" value="Letzte Monat" onclick="location=\'?page=lbstats&lastMonth=1\'"></h1></caption><tr><td></td><td><b>Player</b></td><td><b>Created</b></td><td><b>Destroyed</b></td></tr>';
+		if (mysql_num_rows($result) > 0) {
+			$counter = 0;
+			while ($row = mysql_fetch_row($result)) {
+				$counter++;
+				$text .= '<tr><td><b>' . $counter . '.</b></td><td><a href="?page=lbplayerstats&player=' . $row[0] . '"><img src="map/player.php?' . $row[0] . '">' . $row[0] . '</a></td><td>' . number_format($row[1], 0, ',', '.') . '</td><td>' . number_format($row[2], 0, ',', '.') . '</td></tr>';
+			}
+		} else
+			$text .= '<tr><td><i>none</i></td></tr>';
+		$text .= '</table>';
+		$pContent->GetString($text);
+		$_SESSION['lastquery'] = microtime(true);
+	}
+?>
+```
+
+lbplayerstats.php:
+```php
+<?php
+	function getMaterialName($mat) {
+		switch ($mat) {
+			case 0:
+				return 'Air';
+			case 1:
+				return 'Stone';
+			case 2:
+				return 'Grass';
+			case 3:
+				return 'Dirt';
+			case 4:
+				return 'Cobblestone';
+			case 5:
+				return 'Wood';
+			case 6:
+				return 'Sapling';
+			case 7:
+				return 'Bedrock';
+			case 8:
+				return 'Water';
+			case 9:
+				return 'Stationary water';
+			case 10:
+				return 'Lava';
+			case 11:
+				return 'Stationary lava';
+			case 12:
+				return 'Sand';
+			case 13:
+				return 'Gravel';
+			case 14:
+				return 'Gold ore';
+			case 15:
+				return 'Iron ore';
+			case 16:
+				return 'Coal ore';
+			case 17:
+				return 'Log';
+			case 18:
+				return 'Leaves';
+			case 19:
+				return 'Sponge';
+			case 20:
+				return 'Glass';
+			case 21:
+				return 'Lapis ore';
+			case 22:
+				return 'Lapis block';
+			case 23:
+				return 'Dispenser';
+			case 24:
+				return 'Sandstone';
+			case 25:
+				return 'Note block';
+			case 26:
+				return 'Bed block';
+			case 27:
+				return 'Powered rail';
+			case 28:
+				return 'Detector rail';
+			case 30:
+				return 'Web';
+			case 35:
+				return 'Wool';
+			case 37:
+				return 'Yellow flower';
+			case 38:
+				return 'Red rose';
+			case 39:
+				return 'Brown mushroom';
+			case 40:
+				return 'Red mushroom';
+			case 41:
+				return 'Gold block';
+			case 42:
+				return 'Iron block';
+			case 43:
+				return 'Double step';
+			case 44:
+				return 'Step';
+			case 45:
+				return 'Brick';
+			case 46:
+				return 'Tnt';
+			case 47:
+				return 'Bookshelf';
+			case 48:
+				return 'Mossy cobblestone';
+			case 49:
+				return 'Obsidian';
+			case 50:
+				return 'Torch';
+			case 51:
+				return 'Fire';
+			case 52:
+				return 'Mob spawner';
+			case 53:
+				return 'Wood stairs';
+			case 54:
+				return 'Chest';
+			case 55:
+				return 'Redstone wire';
+			case 56:
+				return 'Diamond ore';
+			case 57:
+				return 'Diamond block';
+			case 58:
+				return 'Workbench';
+			case 59:
+				return 'Crops';
+			case 60:
+				return 'Soil';
+			case 61:
+				return 'Furnace';
+			case 62:
+				return 'Burning furnace';
+			case 63:
+				return 'Sign post';
+			case 64:
+				return 'Wooden door';
+			case 65:
+				return 'Ladder';
+			case 66:
+				return 'Rails';
+			case 67:
+				return 'Cobblestone stairs';
+			case 68:
+				return 'Wall sign';
+			case 69:
+				return 'Lever';
+			case 70:
+				return 'Stone plate';
+			case 71:
+				return 'Iron door block';
+			case 72:
+				return 'Wood plate';
+			case 73:
+				return 'Redstone ore';
+			case 74:
+				return 'Glowing redstone ore';
+			case 75:
+				return 'Redstone torch off';
+			case 76:
+				return 'Redstone torch on';
+			case 77:
+				return 'Stone button';
+			case 78:
+				return 'Snow';
+			case 79:
+				return 'Ice';
+			case 80:
+				return 'Snow block';
+			case 81:
+				return 'Cactus';
+			case 82:
+				return 'Clay';
+			case 83:
+				return 'Sugar cane block';
+			case 84:
+				return 'Jukebox';
+			case 85:
+				return 'Fence';
+			case 86:
+				return 'Pumpkin';
+			case 87:
+				return 'Netherrack';
+			case 88:
+				return 'Soul sand';
+			case 89:
+				return 'Glowstone';
+			case 90:
+				return 'Portal';
+			case 91:
+				return 'Jack o lantern';
+			case 92:
+				return 'Cake block';
+			case 93:
+				return 'Diode block off';
+			case 94:
+				return 'Diode block on';
+			case 95:
+				return 'Locked chest';
+		}
+	}
+	
+	$timeSinceLastCall = round((microtime(true) - $_SESSION['lastquery']) * 1000, 2);
+	if ($timeSinceLastCall  < 10000)
+		$pContent->GetString('Deine letzte Datenbankabfrage ist weniger als 10 Sekunden her, du musst noch ' . round((10000 - $timeSinceLastCall) / 1000, 2) . 's warten.<br><br><a href="?' . $_SERVER['QUERY_STRING'] . '">Weiter</a>');
+	else if (!isset($_GET['player']))
+		$pContent->GetString('Kein Spieler angegeben.');
+	else {
+		$verbindung = mysql_connect('localhost', 'Minecraft' , 'v4uJrXRXWx9XJtrL') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
+		$db_select = @ mysql_select_db('Minecraft');
+		$dateClause = '';
+		if (isset($_GET['lastHour']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 HOUR) ';
+		elseif (isset($_GET['lastDay']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 DAY) ';
+		elseif (isset($_GET['lastWeek']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 WEEK) ';
+		elseif (isset($_GET['lastMonth']))
+			$dateClause = 'AND date > date_sub(now(), INTERVAL 1 MONTH) ';
+		$player = mysql_real_escape_string($_GET['player']);
+		$result = mysql_query ('SELECT type, SUM(created) AS created, SUM(destroyed) AS destroyed FROM ((SELECT type, count(type) AS created, 0 AS destroyed FROM `lb-main` INNER JOIN `lb-players` USING (playerid) WHERE playername = \'' . $player . '\' AND type > 0 AND type != replaced ' . $dateClause . 'GROUP BY type) UNION (SELECT replaced AS type, 0 AS created, count(replaced) AS destroyed FROM `lb-main` INNER JOIN `lb-players` USING (playerid) WHERE playername = \'' . $player . '\' AND replaced > 0 AND type != replaced ' . $dateClause . 'GROUP BY replaced)) AS t GROUP BY type ORDER BY SUM(created) + SUM(destroyed) DESC;');
+		$text = '<table style="margin-left:auto; margin-right:auto; font-size:1.2em;"><caption><h1>Blockchanges von ' . $player . '<br><input type="button" value="Gesamt" onclick="location=\'?page=lbplayerstats&player=' . $player . '\'"><input type="button" value="Letzte Stunde" onclick="location=\'?page=lbplayerstats&player=' . $player . '&lastHour=1\'"><input type="button" value="Letzter Tag" onclick="location=\'?page=lbplayerstats&player=' . $player . '&lastDay=1\'"><input type="button" value="Letzte Woche" onclick="location=\'?page=lbplayerstats&player=' . $player . '&lastWeek=1\'"><input type="button" value="Letzte Monat" onclick="location=\'?page=lbplayerstats&player=' . $player . '&lastMonth=1\'"></h1></caption><tr><td></td><td><b>Blocktype</b></td><td><b>Created</b></td><td><b>Destroyed</b></td></tr>';
+		if (mysql_num_rows($result) > 0) {
+			$counter = 0;
+			while ($row = mysql_fetch_row($result)) {
+				$counter++;
+				$text .= '<tr><td><b>' . $counter . '.</b></td><td><img src="data/images/items/' . $row[0] . '.png">' . getMaterialName($row[0]) . '</td><td>' . number_format($row[1], 0, ',', '.') . '</td><td>' . number_format($row[2], 0, ',', '.') . '</td></tr>';
+			}
+		} else
+			$text .= '<tr><td><i>none</i></td></tr>';
+		$text .= '</table>';
+		$pContent->GetString($text);
+		$_SESSION['lastquery'] = microtime(true);
+	}
+?>
+```
