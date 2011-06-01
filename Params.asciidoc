@@ -3,7 +3,7 @@ Params are used in most commands to define the search parameters. For console us
 * *`player [name1] <name2> <name3> ...`* +
 To look after one or more players, also environment players like `Fire` or `LavaFlow`
 * *`area <radius>`* +
-To only look after near block changes. The area has a square shape. If no radius is specified, the default radius will be used (`lookup.defaultDist`).
+To only look after near block changes. The area has a square shape. If no radius is specified, the default radius will be used (`lookup.defaultDist`). A radius of 1 stands for 1 block and is mainly used for tool queries.
 * *`selection`, `sel`* +
 To look only inside the current WorldEdit selection. Works only for cuboid selections.
 * *`block [type1] <type2> <type3> ...`, `type [type1] <type2> <type3> ...`* +
