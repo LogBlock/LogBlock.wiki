@@ -6,7 +6,7 @@
 == Installation:
 . Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put `LogBlock.jar` and `LogBlockQuestioner.jar` in the `plugins/` folder. Also copy `BukkitContrib.jar` if you want to log chest accesses (otherwise you don't need it).
 . Copy the config (`LogBlock/config.yml` in the zip archive) to `plugins/LogBlock/config.yml`.
-. Open `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described http://diddiz.insane-architects.net/logblock.php#configuration[here]), but at first only a few are important:
+. Open `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described at [[Configuration]]), but at first only a few are important:
 * `host: localhost` +
 Replace `localhost` with the IP/domain of your MySQL server if you are using a different machine.
 * `port: 3306` +
