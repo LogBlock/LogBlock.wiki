@@ -9,102 +9,13 @@ tables:
 - lb-main
 - lb-hell
 ```
-Tables, where you want to have the log. Each table in an extra line with a "- " prefix. Must specify a table for each world listed under worldNames. The count of entries has to be equal to the entry count of loggedWorlds +
+Tables, where you want to have the log. Each table in an extra line with a "- " prefix. Must specify a table for each world listed under worldNames. The count of entries has to be equal to the entry count of loggedWorlds
+```
+version: '1.00final'
+```
+Doesn't mean anything. It's the version the config is created under and won't update when LB gets updated. Don't worry.
 
-*Consumer:*
-```
-    useBukkitScheduler: true
-```
-Toggles whether to use the bukkit scheduler or a normal timer. In most cases it's ok to use the bukkit scheduler, but when log gets only at server shutdown written into the database, you should set this to false.
-```
-    delayBetweenRuns: 6
-```
-Seconds between consumer runs.
-```
-    maxTimePerRun: 100
-    minCountPerRun: 100
-    maxCountPerRun: 1000
-```
-The consumer will run until the queue is empty or `minCountPerRuns` is reached. If queue isn't empty afterwards, and the consumer didn't use more then `maxTimePerRun` milliseconds, it will run until `maxCountPerRun` or `maxTimePerRun`, whatever comes first. Default will work, change only when the queue increases and spams warnings. `minCountPerRun` is there to force the consumer to work, even if there is high cpu load. On a system with high cpu load in can happen, that the consumer only processes 10 blocks per run, with would lead to an overloaded queue. +
-
-*Clearlog:*
-```
-    keepLogDays: -1
-```
-How many days you want to keep the log before it's deleted. `-1` means forever.
-```
-    dumpDeletedLog: true
-```
-Toggles whether dump to log to a file before deleting. The dump files are stpred in `plugins/LogBlock/dump`. Doesn't work for remote MySQL server. Disable if you get MySQL errors `at Clearlog` +
-
-*Logging:*
-```
-    logBlockCreations: true
-    logBlockDestroyings: true
-```
-Should be self-explanatory, including buckets.
-```
-    logFire: false
-```
-Logs burned blocks. Currently not as the player who started the fire, but as player `Fire`.
-```
-    logExplosions: false
-```
-Logs exploded blocks, regardless whether TNT, a creeper or a ghast caused the explosion. Logged as players `TNT`, `Creeper` and `Ghast`.
-```
-    logLeavesDecay: false
-```
-Logs decayed leaves as player `LeavesDecay. Warning: Will cause lots of log, that uses space in your database but won't ever really be needed.`
-```
-    logSignTexts: false
-```
-Logs the text of placed signs as additional info. Currently it's not possible to rollback signtexts.
-```
-    logLavaFlow: false
-```
-Logs lava flow, replaced water and created cobble. Logged as player `LavaFlow`.
-```
-    logChestAccess: false
-```
-Logs who opened a chest, dispenser or furnace. Currently not aple to log whether the player only looked inside or stole the whole content.   
-```
-    logKills: false
-    logKillsLevel: PLAYERS
-```
-Logs kills. Only for statistical use. Possible values for `logKillsLevel` are `PLAYERS` (logs player kills), `MONSTERS` (logs monster killed players and vice versa) and `ANIMALS` (logs even killed animals). +
-
-*Rollback:*
-```
-    replaceAnyway:
-    - 8 //Water
-    - 9 //Water
-    - 10 //Lava
-    - 11 //Lava
-    - 51 //Fire
-```
-Block types that are considered as spreading naturally and will be replaced at rollback.
-```
-    dontRollback:
-    - 10 //Lava
-    - 11 //Lava
-    - 46 //TNT
-    - 51 //Fire
-```
-Blocks that are considered as harmful and shouldn't spawn again. +
-
-*Lookup:*
-```
-    defaultDist: 20
-    defaultTime: 30 minutes
-```
-Default values for `/lb` loockup commands.
-```
-    toolblockID: 7 //Bedrock
-    toolID: 270 //Wood pickaxe
-```
-Tools id for lookup and are given with `/lb tool` or `/lb toolblock`. +
-
-*MySQL:*
+== MySQL:
 ```
     host: localhost
 ```
@@ -124,4 +35,112 @@ Passwort for your MySQL user.
 ```
     database: minecraft
 ```
-The database LogBlock will use. Must exist, LogBlock won't create one
+The database LogBlock will use. Must be existing, LogBlock can't create one.
+
+== Consumer:
+```
+    useBukkitScheduler: true
+```
+Toggles whether to use the bukkit scheduler or a normal timer. In most cases it's ok to use the bukkit scheduler, but when log gets only at server shutdown written into the database, you should set this to false.
+```
+    delayBetweenRuns: 6
+```
+Seconds between consumer runs.
+```
+    maxTimePerRun: 100
+    minCountPerRun: 100
+    maxCountPerRun: 1000
+```
+The consumer will run until the queue is empty or `minCountPerRuns` is reached. If queue isn't empty afterwards, and the consumer didn't use more then `maxTimePerRun` milliseconds, it will run until `maxCountPerRun` or `maxTimePerRun`, whatever comes first. Default will work, change only when the queue increases and spams warnings. `minCountPerRun` is there to force the consumer to work, even if there is high cpu load. On a system with high cpu load in can happen, that the consumer only processes 10 blocks per run, with would lead to an overloaded queue.
+
+== Clearlog:
+```
+    keepLogDays: -1
+```
+How many days you want to keep the log before it's deleted. `-1` means forever.
+```
+    dumpDeletedLog: true
+```
+Toggles whether dump to log to a file before deleting. The dump files are stpred in `plugins/LogBlock/dump`. Doesn't work for remote MySQL server. Disable if you get MySQL errors `at Clearlog`
+
+== Logging:
+```
+    logBlockCreations: true
+    logBlockDestroyings: true
+```
+Should be self-explanatory, includes buckets.
+```
+    logFire: false
+```
+Logs burned blocks. Currently not as the player who started the fire, but as player `Fire`.
+```
+    logExplosions: false
+    logCreeperExplosionsAsPlayerWhoTriggeredThese: false
+```
+Logs exploded blocks, regardless whether TNT, a creeper or a ghast caused the explosion. Logged as players `TNT`, `Creeper` and `Ghast` or, for creepers, as the player who triggered it (when enabled).
+```
+    logLeavesDecay: false
+```
+Logs decayed leaves as player `LeavesDecay. Warning: Will cause lots of log, that uses space in your database but won't ever really be needed.`
+```
+    logSignTexts: false
+```
+Logs the text of placed signs as additional info.
+```
+    logLavaFlow: false
+```
+Logs lava flow, replaced water and created cobble. Logged as player `LavaFlow`.
+```
+    logChestAccess: false
+```
+Logs what someone took from, or put in a chest, dispencer or furnace.
+```
+    logKills: false
+    logKillsLevel: PLAYERS
+```
+Logs kills. Only for statistical use. Possible values for `logKillsLevel` are `PLAYERS` (logs player kills), `MONSTERS` (logs monster killed players and vice versa) and `ANIMALS` (logs even killed animals).
+
+== Rollback:
+```
+    replaceAnyway:
+    - 8 //Water
+    - 9 //Water
+    - 10 //Lava
+    - 11 //Lava
+    - 51 //Fire
+```
+Block types that are considered as spreading naturally and will be replaced at rollback.
+```
+    dontRollback:
+    - 10 //Lava
+    - 11 //Lava
+    - 46 //TNT
+    - 51 //Fire
+```
+Blocks that are considered as harmful and shouldn't spawn again.
+
+== Lookup:
+```
+    defaultDist: 20
+    defaultTime: 30 minutes
+```
+Default values for parameters `area` and `time`.
+```
+    toolblockID: 7 //Bedrock
+    toolID: 270 //Wood pickaxe
+```
+Tools id for lookup and are given with `/lb tool` or `/lb toolblock`.
+```
+    toolQuery: area 0 all sum none limit 15 desc
+    toolBlockQuery: area 0 all sum none limit 15 desc
+```
+Defult queries for tools. See [[Params]] for more info.
+
+== Questioner:
+```
+    askRedos: true
+    askClearLogs: true
+    askRollbacks: true
+    askSavequeueBeforeRollback: true
+```
+Toggles whether LogBlock will ask `Are you sure?` before doing something.
