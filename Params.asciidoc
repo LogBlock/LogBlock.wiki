@@ -26,7 +26,7 @@ How many rows to show. Default is 15.
 To sum up the result. `none` is default. `none` means all singke block changes are listed, `block` means to group by block types and `players` to group by players.
 * *`world [worldname]`* +
 Selects the world. Required for console commands. Allows to lookup in a different world. 
-* *`casc`, `desc`* +
+* *`asc`, `desc`* +
 Change the order of displayed log.
 * *`last`* +
 Stands for all parameters of the last command. It's possible to extend it and to overwrite, e.g: +
