@@ -1,40 +1,35 @@
-*I got an error: "com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Unknown database "db""!* +
+== Errors:
+=== MySQLSyntaxErrorException: Unknown database "<db>"
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
 
-*I got an error: "[LogBlock] Exception while creation database connection java.lang.ClassNotFoundException: com.mysql.jdbc.Driver"!* +
-Either the mysql-connector-java-bin.jar isn't available or you changed the driver config entry badly. Try restarting the server (sometimes LB doesn't notice the auto downloaded connector), manually downloading the mysql-connector-java-bin.jar (if it's not in the /lib folder). If this doesn't solve the issue, open the config and delete the whole line with driver.
-
-*I got an error: "[LogBlock] SQL exception [...]: Communications link failure Last packet sent to the server was 0 ms ago."!* +
-LogBlock can't create a connection to the database. Check your config.
-
-*I got an error: "Could not load plugins/mysql-connector-java-bin.jar in plugins: null"!* +
-Make sure you placed the mysql-connector-java-bin.jar not in the plugins folder, it should be placed in the lib/ directory
-
-*I got an error: "MySQLSyntaxErrorException: Unknown column 'playerid' in 'field list'"!* +
-You missed the sql tables updates for v0.7 and v0.7b, or failed executing them. Try to run each query separately.
-
-*I got an error: "worldNames or worldTables not set porperly"!* +
-Make sure worldTables and worldTables have an equal entry count and do contain entries at all. See [[Installation]] for correct setup.
-
-*I got an error: "java.sql.SQLException: near "AUTO_INCREMENT""!* +
+=== SQLException: near "AUTO_INCREMENT"
 This is the same error like Unkown database. See above.
 
-*I got an error: "com.mysql.jdbc.MysqlDataTruncation: Data truncation: Out of range value for column 'x' at row 1"!* +
+=== [LogBlock] Exception while creation database connection java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
+Either the mysql-connector-java-bin.jar isn't available or you changed the driver config entry badly. Try restarting the server (sometimes LB doesn't notice the auto downloaded connector), manually downloading the mysql-connector-java-bin.jar (if it's not in the /lib folder). If this doesn't solve the issue, open the config and delete the whole line with driver.
+
+=== [LogBlock] SQL exception [...]: Communications link failure Last packet sent to the server was 0 ms ago
+LogBlock can't create a connection to the database. Check your config, and make sure your MySQL server provides remote connections when using a remote one!
+
+=== worldNames or worldTables not set porperly
+Make sure worldTables and worldTables have an equal entry count and do contain entries at all. See [[Installation]] for correct setup.
+
+=== MysqlDataTruncation: Data truncation: Out of range value for column 'x' at row 1
 Your world is has a larger radius than 32,767 block. Either you limit you map to a radius of 32k blocks, or you change the data types of the colums x and z from SMALLINT to MEDIUMINT, which allows you a radius of 8,388,607 blocks. If that wouldn't be enough you can also use INT (radius of 2,147,483,647 blocks). This should also result in a 9% rsp. 18% larger database.
 
-*Is it possible to log action from a editor like WorldEdit?* +
-No. These editor change the world right in the server without firing the hooks.
+== Feature Requests:
+=== Is it possible to log action from a editor like WorldEdit or VoxelSniper?* +
+No. These editors change the world right in the server without firing the hooks. But you can ask them to use the [[LogBlock API|API]].
 
-*LogBlock doesn't log what someone took from a chest, only "player looked inside"!* +
-This feature is planned, but bukkit doesn't provide the hooks at the moment.
+=== Is it possible to add SQLite support?
+SQLite has some nasty locks, so LB would have to handle everything with just one connection, shared between all threads, to avoid lock issues. This would slow down SQLite even more.
 
-*I downloaden the LogBlock.zip, but it contains no jar, only many class files!*
-Some browser (Internes Explorer) messes up downloaded jars. Use another browser and no auto extraction tools.
+== Rollback Issues:
+=== It says something like "Undid 224 of 287 changes (o errors, 0 blacklist collisions)" - It never does it all
+The 'missing' changes are blocks thar have been modified later by another player. E.g: I destroy a wood block, and soneone places cobble later. When I rollback my changes, LB expects air there, but now is there cobble, so LB don't respawns the wood to avoid destroying of someones buildings, only because he build there, where a griefer did something.
 
-*Is it possible to add SQLite support?*
-I won't exclude that, but there are more important things at the moment.
-
-*It says something like "Undid 224 of 287 changes (o errors, 0 blacklist collisions)" - it never does it all.*
-The 'missing' changes are blocks thar have been modified later by another player.
-E.g. I destroy a wood block, and soneone places cobble later.
-When I rollback my changes, LB expects air there, but now is there cobble, so LB don't respawns the wood to avoid destroying of someones buildings, only because he build there, where a griefer did something.
+=== I try to rollback something, but it says every time: "0 block changes found"
+You are probably doing the command wrong (`/lb rollback player diddiz since 5 minutes`).
+Make sure there is log to rollback. Check with wood pickaxe / bedrock whether theres even log.
+Maybe you are using a too short time span.
+If all doesn't help, ask me what's wrong, providing the following informations: Used command, answer from LB (`searching block changes ...`), whether there's log for the blocks and whether console error occured.
