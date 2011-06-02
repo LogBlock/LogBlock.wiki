@@ -1,9 +1,12 @@
 Welcome to the LogBlock wiki!
 
-* [[Installation]]
-* [[Configuration]]
-* [[FAQ]]
 * [[API]]
 * [[Commands]]
-* [[Params]]
+* [[Configuration]]
+* [[FAQ]]
 * [[Helpful Commands]]
+* [[Home]]
+* [[Installation]]
+* [[Params]]
+* [[Permissions]]
+* [[Webstats]]
