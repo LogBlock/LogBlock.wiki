@@ -1,3 +1,7 @@
+== Warnings:
+=== [LogBlock Consumer] Queue overloaded. Size: <number>
+That means that there are more blocks in the queue than could be processed and written into the database. The log isn't lost, it just takes longer for the log to appear. It can peak when there is a large fire that queues many block changes, but then this message spams continuous, you should ajust some consumer settings: When you server is jused to run at 100% cpu load, you should set an amount of blocks to be forced to process. Otherwise just lower delayBetweenRuns or increase timePerRun.
+
 == Errors:
 === MySQLSyntaxErrorException: Unknown database "<db>"
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
