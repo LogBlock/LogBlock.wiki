@@ -18,8 +18,8 @@ Either the mysql-connector-java-bin.jar isn't available or you changed the drive
 === [LogBlock] SQL exception [...]: Communications link failure Last packet sent to the server was 0 ms ago
 LogBlock can't create a connection to the database. Check your config, and make sure your MySQL server provides remote connections when using a remote one!
 
-=== worldNames or worldTables not set porperly
-Make sure worldTables and worldTables have an equal entry count and do contain entries at all. See [[Installation]] for correct setup.
+=== DataFormatException: worldNames or worldTables not set properly
+Make sure worldTables and worldTables have an equal count of entries and do contain entries at all. See [[Installation]] for correct setup. Each world needs a table!
 
 === MysqlDataTruncation: Data truncation: Out of range value for column 'x' at row 1
 Your world is has a larger radius than 32,767 block. Either you limit you map to a radius of 32k blocks, or you change the data types of the colums x and z from SMALLINT to MEDIUMINT, which allows you a radius of 8,388,607 blocks. If that wouldn't be enough you can also use INT (radius of 2,147,483,647 blocks). This should also result in a 9% rsp. 18% larger database.
