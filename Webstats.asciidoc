@@ -253,9 +253,9 @@ lbplayerstats.php:
 	
 	$timeSinceLastCall = round((microtime(true) - $_SESSION['lastquery']) * 1000, 2);
 	if ($timeSinceLastCall  < 10000)
-		$pContent->GetString('Deine letzte Datenbankabfrage ist weniger als 10 Sekunden her, du musst noch ' . round((10000 - $timeSinceLastCall) / 1000, 2) . 's warten.<br><br><a href="?' . $_SERVER['QUERY_STRING'] . '">Weiter</a>');
+		echo 'Deine letzte Datenbankabfrage ist weniger als 10 Sekunden her, du musst noch ' . round((10000 - $timeSinceLastCall) / 1000, 2) . 's warten.<br><br><a href="?' . $_SERVER['QUERY_STRING'] . '">Weiter</a>';
 	else if (!isset($_GET['player']))
-		$pContent->GetString('Kein Spieler angegeben.');
+		echo 'Kein Spieler angegeben.';
 	else {
 		$verbindung = mysql_connect('%host%', '%mysqluser%' , %mysqlpassword%') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
 		$db_select = @ mysql_select_db(%database%);
