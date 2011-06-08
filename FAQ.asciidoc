@@ -2,6 +2,9 @@
 === [LogBlock Consumer] Queue overloaded. Size: <number>
 That means that there are more blocks in the queue than could be processed and written into the database. The log isn't lost, it just takes longer for the log to appear. It can peak when there is a large fire that queues many block changes, but then this message spams continuous, you should ajust some consumer settings: When you server is used to run at 100% cpu load, you should set an amount of blocks to be forced to process. Otherwise just lower delayBetweenRuns and/or increase timePerRun. You may have to play around a bit with these values.
 
+=== [LogBlock] Remaining queue size: <number>
+When you get this a server restart/reload and *no* spamming `Queue overloaded` messages, set `consumer.useBukkitScheduler` to `false`. Then, a timer instead will be used.
+
 === [LogBlock Consumer] Failed to add player <name>
 That shouldn't happen. Tell me about, especially your MySQL setup (remote/local server) and whether the name contains special characters.
 
