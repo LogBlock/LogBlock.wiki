@@ -8,7 +8,7 @@ _If you've own webstats using LogBlock, add a link, or tell me about so I can do
 It's a very easy thing to show you players some statistics on your webpage. You basically need only a website with php and access to the logblock database. And some knowledge about php. The code below shows a table with all players and their block changes. The layout isn't nice at all, but it shows the basic framework: http://h5.abload.de/img/lbstats28kg.png[(preview)]
 ```php
 <?php
-	$verbindung = mysql_connect('%host%', '%mysqluser%' , %mysqlpassword%') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
+	$verbindung = mysql_connect('%host%', '%mysqluser%' , '%mysqlpassword%') or die('Verbindung zur Datenbank konnte nicht hergestellt werden');
 	$db_select = @mysql_select_db('%databse%');
 	$result = mysql_query ('SELECT playername, SUM(created) AS created, SUM(destroyed) AS destroyed FROM ((SELECT playerid, count(type) AS created, 0 AS destroyed FROM `lb-main` WHERE type > 0 AND type != replaced GROUP BY playerid) UNION (SELECT playerid, 0 AS created, count(replaced) AS destroyed FROM `lb-main` WHERE replaced > 0 AND type != replaced GROUP BY playerid)) AS t INNER JOIN `lb-players` USING (playerid) GROUP BY playerid ORDER BY SUM(created) + SUM(destroyed) DESC');
 	echo '<table style="margin-left:auto; margin-right:auto; font-size:1.2em;"><tr><td></td><td><b>Player</b></td><td><b>Created</b></td><td><b>Destroyed</b></td></tr>';
@@ -57,7 +57,7 @@ lbstats.php:
 		} else
 			$text .= '<tr><td><i>none</i></td></tr>';
 		$text .= '</table>';
-		$pContent->GetString($text);
+		echo $text;
 		$_SESSION['lastquery'] = microtime(true);
 	}
 ?>
@@ -280,7 +280,7 @@ lbplayerstats.php:
 		} else
 			$text .= '<tr><td><i>none</i></td></tr>';
 		$text .= '</table>';
-		$pContent->GetString($text);
+		echo $text;
 		$_SESSION['lastquery'] = microtime(true);
 	}
 ?>
