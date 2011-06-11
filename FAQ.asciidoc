@@ -27,6 +27,13 @@ Make sure worldTables and worldTables have an equal count of entries and do cont
 === MysqlDataTruncation: Data truncation: Out of range value for column 'x' at row 1
 Your world is has a larger radius than 32,767 block. Either you limit you map to a radius of 32k blocks, or you change the data types of the colums x and z from SMALLINT to MEDIUMINT, which allows you a radius of 8,388,607 blocks. If that wouldn't be enough you can also use INT (radius of 2,147,483,647 blocks). This should also result in a 9% rsp. 18% larger database.
 
+=== MySQLIntegrityConstraintViolationException: Duplicate entry '<number>' for key 1
+Execute the following SQL commands: (replace lb-main with the actual name of the table. If you are not sure which table is corrupted, execute for all tables, it won't hurt. Best to shut the server down before.)
+```SQL
+REPAIR TABLE `lb-main`;
+OPTIMIZE TABLE `lb-main`;
+```
+
 == Feature Requests:
 === Is it possible to log action from a editor like WorldEdit or VoxelSniper?* +
 No. These editors change the world right in the server without firing the hooks. But you can ask them to use the [[LogBlock API|API]].
