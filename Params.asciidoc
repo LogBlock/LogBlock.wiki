@@ -28,6 +28,10 @@ To sum up the result. `none` is default. `none` means all singke block changes a
 Selects the world. Required for console commands. Allows to lookup in a different world. 
 * *`asc`, `desc`* +
 Change the order of displayed log.
+* *`coords`* +
+Displays also block coordiantes. Only affects lookup and writelogfile commands.
+* *`silent`* +
+No questions and displayed messages are reduces to a minimum.
 * *`last`* +
 Stands for all parameters of the last command. It's possible to extend it and to overwrite, e.g: +
 `/lb player diddiz` Displays blockchanges from of diddiz +
