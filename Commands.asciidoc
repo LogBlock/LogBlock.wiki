@@ -36,3 +36,20 @@ Redoes block changes, counterpart of rollback.
 Deletes the log. Cannot be undone, except you have dumpDeletedLog enabled and import the dump. It's highly recommended to do a lookup first, and call `/lb clearlog last` to avoid deleting accidentally wrong log.
 * *`/lb hide`* +
 Toggles hiding. No actions from a hidden player will be logged! Be careful!
+
+== Example Commands:
+_thanks to tha d0ctor_
+
+`/lb rollback player fire since 1d3h` – _rolls back fire 1 day 3 hours_
+
+`/lb rollback player fire since 1d3h area 15` – _rolls back fire 1 day 3 hours within a radius of 15 blocks_
+
+`/lb rollback player thad0ctor since 1h` - _rolls back thad0ctor 1 hour_
+
+`/lb rollback player thad0ctor since 1d area 5` – _rolls back thad0ctor actions for the last day within 5 blocks_
+
+`/lb rollback area 10 since 1h30m` - _rolls back all modifications within 10 blocks since the list 1 hours and 30 mins_
+
+`/lb rollback area 10 before 06.11.2011` - _roll back all changes in an area of 1o before June 11th, 2011_
+
+`/lb rollback player thad0ctor since 05:36:00` - _roll back all changes of thad0ctor since 05:36 (server time)_
