@@ -31,6 +31,7 @@ Your world is has a larger radius than 32,767 block. Either you limit you map to
 Execute the following SQL commands: (replace lb-main with the actual name of the table. If you are not sure which table is corrupted, execute for all tables, it won't hurt. Best to shut the server down before.)
 ```SQL
 REPAIR TABLE `lb-main`;
+ANALYZE TABLE `lb-main`;
 OPTIMIZE TABLE `lb-main`;
 ```
 
