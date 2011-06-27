@@ -1,5 +1,6 @@
 == Examples:
-* http://insane-architects.net/?page=lbstats[insane-architects.net]
+* http://insane-architects.net/?page=lbstats[insane-architects.net] +
+image:http://www.abload.de/thumb/lbwebstats3ial.png[preiew]
 
 _If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
 
