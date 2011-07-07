@@ -36,6 +36,7 @@ Additional note for large servers: +
 To keep the database small, shorter data types are used where possible. This results in some restrictions: By default, maps with a radius larger than 32,767 blocks or more than 65,536 players aren't supported. But this isn't hardcoded, so you can change the columns `x`, `z` and `playerid` from `SMALLINT` to `MEDIUMINT` (radius of 8,388,607 resp. 16,777,215 players) or even to `INT` (radius of 2,147,483,647 resp. 4,294,967,295 players). The data types of the columns aren't depending on each other.
 
 == Other LogBlock Install Tutorials:
+* [[http://www.youtube.com/watch?v=kI90vLAQK2E]] _(german, 14 min, LB v1.10)_
 * [[http://www.youtube.com/watch?v=yzza8bM8Pc8]] _(english, 7 min, LB v0.14)_
 * [[http://www.youtube.com/watch?v=-EjoO_ZuU4g]] _(german, 27 min, LB v0.15, explains free mysql hosters very good, my personal favorite)_
 * [[http://www.youtube.com/watch?v=5KEG8-S8sNo]] _(german, 25 min, LB v0.15b)_
