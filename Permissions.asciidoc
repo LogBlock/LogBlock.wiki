@@ -15,7 +15,6 @@ Allows rollback, redo and writelogfile commands.
 * *`logblock.hide`* +
 Allows to hide. Be careful!
 * *`logblock.tp`* +
-Allows to hide. Be careful!
 Allows to use `/lb tp`.
 * *`logblock.me`* +
 Allows to see oneselfs stats with `/lb me`. Harmless, everyone can have this.
