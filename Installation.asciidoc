@@ -7,7 +7,7 @@
 * [[http://www.youtube.com/watch?v=kI90vLAQK2E]] _(german, 14 min, LB v1.10)_
 
 == Installation
-. Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put `LogBlock.jar` and `LogBlockQuestioner.jar` (if you want confirmation questions, it's recommended but not neseccary) in the `plugins/` folder. Also download http://forums.bukkit.org/threads/18192[BukkitContrib] if you want to log chest accesses (otherwise you don't need it).
+. Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put `LogBlock.jar` and `LogBlockQuestioner.jar` (if you want confirmation questions, it's recommended but not neseccary) in the `plugins/` folder.
 . Copy the config (`LogBlock/config.yml` in the zip archive) to `plugins/LogBlock/config.yml`. The name has to be lower case!
 . Open `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described at [[Configuration]]), but at first only a few are important:
 * `host: localhost` +
