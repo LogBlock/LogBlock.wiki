@@ -17,4 +17,4 @@ There could not be established a connection to the MySQL server. This can have m
 
 == Access denied for user '<user>'@'<host>' (using password: YES)
 * Check if you spelled the password right. (single quotes again!)
-* The user might not have sufficient rights on the database. Grant all privileges to the user with this query: `GRANT ALL PRIVILEGES ON <database> TO '<user'@'localhost';` The quotes around user and host are necessary. If you've a remote server, use `'%'` instead of `'localhost'`
+* The user might not have sufficient rights on the database. Grant all privileges to the user with this query: `GRANT ALL PRIVILEGES ON <database> TO '<user>'@'localhost';` The quotes around user and host are necessary. If you've a remote server, use `'%'` instead of `'localhost'`
