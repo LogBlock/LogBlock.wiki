@@ -15,7 +15,7 @@ That shouldn't happen. Tell me about, especially your MySQL setup (remote/local 
 
 == Errors:
 === [LogBlock] Failed to fetch connection.
-[[MySQL-Connection-Problems]]
+See [[MySQL-Connection-Problems]]
 
 === MySQLSyntaxErrorException: Unknown database "<db>"
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
