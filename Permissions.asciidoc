@@ -18,3 +18,5 @@ Allows to hide. Be careful!
 Allows to use `/lb tp`.
 * *`logblock.me`* +
 Allows to see oneselfs stats with `/lb me`. Harmless, everyone can have this.
+* *`logblock.ignoreRestrictions`* +
+Allows to ignore the rollback restrictions `rollback.maxTime` and `rollback.maxArea`.
