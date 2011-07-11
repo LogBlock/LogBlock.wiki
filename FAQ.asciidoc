@@ -14,17 +14,14 @@ When you get this a server restart/reload and *no* spamming `Queue overloaded` m
 That shouldn't happen. Tell me about, especially your MySQL setup (remote/local server) and whether the name contains special characters.
 
 == Errors:
+=== [LogBlock] Failed to fetch connection.
+[[MySQL-Connection-Problems]]
+
 === MySQLSyntaxErrorException: Unknown database "<db>"
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
 
 === SQLException: near "AUTO_INCREMENT"
 This is the same error like Unkown database. See above.
-
-=== [LogBlock] Exception while creation database connection java.lang.ClassNotFoundException: com.mysql.jdbc.Driver
-Either the mysql-connector-java-bin.jar isn't available or you changed the driver config entry badly. Try restarting the server (sometimes LB doesn't notice the auto downloaded connector), manually downloading the mysql-connector-java-bin.jar (if it's not in the /lib folder). If this doesn't solve the issue, open the config and delete the whole line with driver.
-
-=== [LogBlock] SQL exception [...]: Communications link failure Last packet sent to the server was 0 ms ago
-LogBlock can't create a connection to the database. Check your config, and make sure your MySQL server provides remote connections when using a remote one. Even a local MySQL server has to accept TCP connections.
 
 === DataFormatException: worldNames or worldTables not set properly
 Make sure worldTables and worldTables have an equal count of entries and do contain entries at all. See [[Installation]] for correct setup. Each world needs a table!
