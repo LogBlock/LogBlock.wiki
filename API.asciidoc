@@ -45,7 +45,7 @@ _Not implemented yet, but a later implementation will work with queuing blocks_
 
 == Example King Midas Plugin
 ```java
-public class Uptime extends JavaPlugin
+public class KingMidas extends JavaPlugin
 {
 	@Override
 	public void onEnable() {
