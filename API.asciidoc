@@ -42,3 +42,36 @@ _Tut coming soon_
 == How write own listeners
 
 _Not implemented yet, but a later implementation will work with queuing blocks_
+
+== Example King Midas Plugin
+```java
+public class Uptime extends JavaPlugin
+{
+	@Override
+	public void onEnable() {
+		final PluginManager pm = getServer().getPluginManager();
+		Plugin plugin = pm.getPlugin("LogBlock");
+		if (plugin == null) {
+			pm.disablePlugin(this);
+			return;
+		}
+		pm.registerEvent(Type.PLAYER_INTERACT, new KMPlayerListener((LogBlock)plugin, Priority.Normal, this);
+	}
+}
+
+class KMPlayerListener extends PlayerListener
+{
+	private final Consumer consumer;
+
+	KMPlayerListener(LogBlock logblock) {
+		consumer = logblock.getConsumer();
+	}
+	
+	public void onPlayerInteract(PlayerInteractEvent event) {
+	if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
+			consumer.queueBlockReplace(event.getPlayer().getName(), event.getClickedBlock().getState(), 41, (byte)0)
+			event.getClickedBlock().setTypeId(41)
+		}
+	}
+}
+```
