@@ -1,0 +1,45 @@
+== Before Installation
+* Make sure, you have access to a MySQL server, either a local one, or a remote one with remote access. One database is enough. Know the IP/domain/port, user name, password and database name.
+* Know the names of the worlds you want to log. The name of a world is equal to the folder where it is saved.
+* A bit knowledge about http://en.wikipedia.org/wiki/YAML[YAML syntax] wouldn't be amiss.
+
+== YouTube Installation Tutorial
+* [[http://www.youtube.com/watch?v=kI90vLAQK2E]] _(german, 14 min, LB v1.10)_
+
+== Installation
+. Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put `LogBlock.jar` and `LogBlockQuestioner.jar` (if you want confirmation questions, it's recommended but not neseccary) in the `plugins/` folder.
+. Copy the config (`LogBlock/config.yml` in the zip archive) to `plugins/LogBlock/config.yml`. The name has to be lower case!
+. Open `config.yml` with a text editor (I recommend http://notepad-plus-plus.org/[Notepad++]). The config provides many options (the functions of all options are described at [[Configuration]]), but at first only a few are important:
+* `host: localhost` +
+Replace `localhost` with the IP/domain of your MySQL server if you are using a different machine.
+* `port: 3306` +
+Set the correct port if you aren't using the standard port. I would always recommend to use the standard port. +
+* `database: minecraft` +
+Set the name of your database. A database like `minecraft` would make sense, if you are free to choose a name. +
+* `user: username` +
+Set the actual user name for the database. Although you can, you should always try to avoid to use the root user.
+* `password: pass` +
+Set the actual password of the MySQL user you defined as username. Again, you should avoid using no password.
+* logging: +
+Enable the things you want to log. Some can produce huge amounts of (in most cases) unnecessary log, e.g: LeavesDecay. Only log kills, when you've webstats, doesn't have any function ingame.
+* And last:
+```yaml
+loggedWorlds:
+- world
+- world_nether
+tables:
+- lb-main
+- lb-nether
+```
+List under `loggedWorlds` all worlds you want to log. LogBlock logs each world in a different table, so you have to specify in which table a world should be logged. In the default example above, all actions from `world` would go into table `lb-main`. Amongst other things, this allows you have multiple minecraft servers with a world `world` logging into the same db. The count of entries in `loggedWorlds` has to be equal to the count of entries in `tables`.
+. Copy the whole content from the `config.yml` and check it for validity with a http://yaml-online-parser.appspot.com/[YAML parser].
+. Start LogBlock
+
+Additional note for large servers: +
+To keep the database small, shorter data types are used where possible. This results in some restrictions: By default, maps with a radius larger than 32,767 blocks or more than 65,536 players aren't supported. But this isn't hardcoded, so you can change the columns `x`, `z` and `playerid` from `SMALLINT` to `MEDIUMINT` (radius of 8,388,607 resp. 16,777,215 players) or even to `INT` (radius of 2,147,483,647 resp. 4,294,967,295 players). The data types of the columns aren't depending on each other.
+
+== Other LogBlock Install Tutorials (outdated, but the main idea is still there)
+* [[http://www.youtube.com/watch?v=yzza8bM8Pc8]] _(english, 7 min, LB v0.14)_
+* [[http://www.youtube.com/watch?v=-EjoO_ZuU4g]] _(german, 27 min, LB v0.15, explains free mysql hosters very good, my personal favorite)_
+* [[http://www.youtube.com/watch?v=5KEG8-S8sNo]] _(german, 25 min, LB v0.15b)_
+* [[http://www.youtube.com/watch?v=rBKkrsKQYow]] _(german, 22 min, LB v0.14)_
