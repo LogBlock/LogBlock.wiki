@@ -1,13 +1,13 @@
+== Where to get:
+https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation[LogBlockWebStats]
+
 == Examples:
-* http://insane-architects.net/?page=lbstats[insane-architects.net] +
-image:http://www.abload.de/thumb/lbwebstats3ial.png[preview]
-* http://stats.minr.org/[stats.minr.org] +
+http://insane-architects.net/?page=lbstats[insane-architects.net] +
+image:http://www.abload.de/thumb/lbwebstats3ial.png[preview] +
+http://stats.minr.org/[stats.minr.org] +
 image:http://stats.minr.org/screen.png[preview]
 
 _If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
-
-== Where to get:
-* https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation[LogBlockWebStats]
 
 == For developers:
 The basic queries are:
