@@ -5,6 +5,7 @@
 
 == YouTube Installation Tutorial
 * [[http://www.youtube.com/watch?v=kI90vLAQK2E]] _(german, 14 min, LB v1.10)_
+* [[http://www.youtube.com/watch?v=y2WpMUA0dcQ]]  _(english, 22 min, LB & MySQL)_
 
 == Installation
 . Download the http://diddiz.insane-architects.net/logblock.php#downloads[latest version of LogBlock] and put `LogBlock.jar` and `LogBlockQuestioner.jar` (if you want confirmation questions, it's recommended but not neseccary) in the `plugins/` folder.
