@@ -1,4 +1,4 @@
-LogBlock supports  http://forums.bukkit.org/threads/admn-dev-permissions-v2-7-4-phoenix-now-with-real-multiworld-permissions-766.5974/[Permissions by TheYeti] and the GroupManager permissions bridge. By now Permissions v3.* isn't supported.
+LogBlock supports  http://forums.bukkit.org/threads/admn-dev-permissions-v2-7-4-phoenix-now-with-real-multiworld-permissions-766.5974/[Permissions by TheYeti] and the GroupManager permissions bridge. By now Permissions v3.* is supported.
 
 * *`logblock.*`* +
 Allows all LogBlock related commands. Be careful!
