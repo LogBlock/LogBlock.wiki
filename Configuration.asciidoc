@@ -13,7 +13,7 @@ Tables, where you want to have the log. Each table in an extra line with a "- " 
 ```
 version: '1.00final'
 ```
-Doesn't mean anything. It's the version the config is created under and won't update when LB gets updated. Don't worry.
+Doesn't mean anything. It's the version the config is created under and won't update always when LB gets updated. Don't worry.
 
 == MySQL:
 ```
@@ -98,7 +98,7 @@ Logs what someone took from, or put in a chest, dispencer or furnace.
     logKills: false
     logKillsLevel: PLAYERS
 ```
-Logs kills. Only for statistical use. Possible values for `logKillsLevel` are `PLAYERS` (logs player kills), `MONSTERS` (logs monster killed players and vice versa) and `ANIMALS` (logs even killed animals).
+Logs kills. Only for statistical use. Possible values for `logKillsLevel` are `PLAYERS` (logs player kills), `MONSTERS` (logs monster killed players and vice versa) and `ANIMALS` (logs previous and killed animals).
 
 == Rollback:
 ```
