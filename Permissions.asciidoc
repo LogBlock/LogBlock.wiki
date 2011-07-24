@@ -13,7 +13,7 @@ Allows rollback, redo and writelogfile commands.
 * *`logblock.clearlog`* +
 `Allows to use `/lb clearlog`. Be careful!
 * *`logblock.hide`* +
-Allows to hide. Be careful!
+Allows to hide from logging. Be careful!
 * *`logblock.tp`* +
 Allows to use `/lb tp`.
 * *`logblock.me`* +
