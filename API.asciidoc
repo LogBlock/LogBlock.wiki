@@ -36,8 +36,19 @@ To get a list of all queue methods have a look at the javadoc: +
 [[http://diddiz.insane-architects.net/LogBlock/doc/de/diddiz/LogBlock/Consumer.html#method_summary]]
 
 == How to get block history from LogBlock
-
-_Tut coming soon_
+```java
+LogBlock logblock = getServer().getPluginManager().getPlugin("LogBlock");
+QueryParams params = new QueryParams(logblock);
+params.setPlayer("DiddiZ");
+params.bct = BlockChangeType.CREATED;
+params.limit = -1;
+params.minutes = 1440;
+params.world = getServer().getWorlds().get(0);
+try {
+	for (BlockChange bc : logblock.getBlockChanges(params))
+		System.out.println(bc.toString());
+}
+```
 
 == How write own listeners
 
