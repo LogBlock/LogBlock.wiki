@@ -49,6 +49,23 @@ try {
 		System.out.println(bc.toString());
 }
 ```
+Modify the params as you need. The variables expedient to manipulate are:
+
+* BlockChangeType
+* int limit
+* int minutes
+* int radius
+* Location loc
+* Order order
+* List<String> players
+* boolean excludePlayersMode
+* boolean coords
+* Selection sel
+* List<Integer> types
+* World world
+
+Most act like the imgame parameters. For further understanding, have a look at the source:
+[[https://github.com/DiddiZ/LogBlock/blob/master/src/de/diddiz/LogBlock/QueryParams.java]]
 
 == How write own listeners
 
