@@ -1,11 +1,24 @@
 == Warnings:
 === [LogBlock Consumer] Queue overloaded. Size: <number>
-That means that there are more blocks in the queue than could be processed and written into the database. The log isn't lost, even not if the server stops, only a server crash will lead to lost of the current queue. It can peak when there is a large fire that queues many block changes, but then this message spams continuous, you should ajust some consumer settings: When you server is used to run at 100% cpu load, you should set an amount of blocks to be forced to process. Otherwise just lower delayBetweenRuns and/or increase timePerRun. You may have to play around a bit with these values. A good start would be:
+That means that there are more blocks in the queue than could be processed and written into the database. The log isn't lost, even not if the server stops, only a server crash will lead to lost of the current queue. There are three possible causes: 
+
+* Too many players for your setup +
+Depends on whether you are using a remote server, etc. Increase processed block count:
 ```
 consumer:
     delayBetweenRuns: 5
     timePerRun: 200
 ```
+* Temporarily peak due to forest fires, huge explosions or massive fluid flow
+Don't worry, it'll be processed soon.
+* The queue processes really slow
+May be due to high cpu load, or something. You see a queue gets build up slowly and takes ages to process at shutdown:
+```
+consumer:
+    forceToProcessAtLeast: 25
+```
+
+These values are only directional, depending on your server size and setup you might have to use larger values.
 
 === [LogBlock] Remaining queue size: <number>
 When you get this a server restart/reload and *no* spamming `Queue overloaded` messages, set `consumer.useBukkitScheduler` to `false`. Then, a timer will be used instead.
