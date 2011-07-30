@@ -67,6 +67,20 @@ Modify the params as you need. The variables expedient to manipulate are:
 Most act like the imgame parameters. For further understanding, have a look at the source:
 [[https://github.com/DiddiZ/LogBlock/blob/master/src/de/diddiz/LogBlock/QueryParams.java]]
 
+== How to do rollbacks:
+
+```java
+LogBlock logblock = getServer().getPluginManager().getPlugin("LogBlock");
+QueryParams params = new QueryParams(logblock);
+params.setPlayer("DiddiZ");
+params.world = getServer().getWorlds().get(0);
+params.silent = true;
+try {
+	logblock.getCommandsHandler().new CommandRollback(logblock, params, true);
+}
+```
+The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!). 
+
 == How write own listeners
 
 _Not implemented yet, but a later implementation will work with queuing blocks_
