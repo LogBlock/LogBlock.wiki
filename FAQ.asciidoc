@@ -9,9 +9,9 @@ consumer:
     delayBetweenRuns: 5
     timePerRun: 200
 ```
-* Temporarily peak due to forest fires, huge explosions or massive fluid flow
+* Temporarily peak due to forest fires, huge explosions or massive fluid flow +
 Don't worry, it'll be processed soon.
-* The queue processes really slow
+* The queue processes really slow +
 May be due to high cpu load, or something. You see a queue gets build up slowly and takes ages to process at shutdown:
 ```
 consumer:
