@@ -1,22 +1,31 @@
-LogBlock supports  http://forums.bukkit.org/threads/admn-dev-permissions-v2-7-4-phoenix-now-with-real-multiworld-permissions-766.5974/[Permissions by TheYeti] and the GroupManager permissions bridge. By now Permissions v3.* is supported.
+LogBlock supports Bukkit Permissions, http://forums.bukkit.org/threads/5974[Permissions 2.7.4], Permissions 3 and the GroupManager permissions bridge.
 
 * *`logblock.*`* +
 Allows all LogBlock related commands. Be careful!
 * *`logblock.tool`* +
+Default: true +
 Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
 * *`logblock.toolblock`* +
+Default: true +
 Allows using the tool block (the bedrock block) with default query (`toolBlockQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
 * *`logblock.lookup`* +
+Default: op +
 Grants acccess to `/lb lookup` commands and allows defining custom tool queries. No risk, besides players can spam the server with expensive queries.
 * *`logblock.rollback`* +
+Default: op +
 Allows rollback, redo and writelogfile commands.
 * *`logblock.clearlog`* +
+Default: op +
 `Allows to use `/lb clearlog`. Be careful!
 * *`logblock.hide`* +
+Default: op +
 Allows to hide from logging. Be careful!
 * *`logblock.tp`* +
+Default: op +
 Allows to use `/lb tp`.
 * *`logblock.me`* +
+Default: true +
 Allows to see oneselfs stats with `/lb me`. Harmless, everyone can have this.
 * *`logblock.ignoreRestrictions`* +
+Default: op +
 Allows to ignore the rollback restrictions `rollback.maxTime` and `rollback.maxArea`.
