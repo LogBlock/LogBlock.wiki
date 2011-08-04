@@ -1,21 +1,17 @@
+== Main Config
+
 ```
 loggedWorlds:
 - world
 - nether
 ```
-Names of the worlds you want to log. Each world in an extra line with a "- " prefix. First world usually names "world". Use the exact name like in `server.properties`, including path.
+Names of the worlds you want to log. Use the exact name like in `server.properties`, including path.
 ```
-tables:
-- lb-main
-- lb-hell
-```
-Tables, where you want to have the log. Each table in an extra line with a "- " prefix. Must specify a table for each world listed under worldNames. The count of entries has to be equal to the entry count of loggedWorlds
-```
-version: '1.00final'
+version: '1.25'
 ```
 Doesn't mean anything. It's the version the config is created under and won't update always when LB gets updated. Don't worry.
 
-== MySQL:
+=== MySQL:
 ```
     host: localhost
 ```
@@ -37,7 +33,7 @@ Passwort for your MySQL user.
 ```
 The database LogBlock will use. Must be existing, LogBlock can't create one.
 
-== Consumer:
+=== Consumer:
 ```
     useBukkitScheduler: true
 ```
@@ -47,13 +43,12 @@ Toggles whether to use the bukkit scheduler or a normal timer. In most cases it'
 ```
 Seconds between consumer runs.
 ```
-    maxTimePerRun: 100
-    minCountPerRun: 100
-    maxCountPerRun: 1000
+    timePerRun: 100
+    forceToProcessAtLeast: 25
 ```
-The consumer will run until the queue is empty or `minCountPerRuns` is reached. If queue isn't empty afterwards, and the consumer didn't use more then `maxTimePerRun` milliseconds, it will run until `maxCountPerRun` or `maxTimePerRun`, whatever comes first. Default will work, change only when the queue increases and spams warnings. `minCountPerRun` is there to force the consumer to work, even if there is high cpu load. On a system with high cpu load in can happen, that the consumer only processes 10 blocks per run, with would lead to an overloaded queue.
+The consumer will run until the queue is empty or `timePerRun` is exeeded. Default will work in most cases, change only when the queue increases and spams warnings. `forceToProcessAtLeast` is there to force the consumer to work, even if there is high cpu load. On a system with high cpu load it can happen that the consumer only processes 10 blocks per run, which would lead to an overloaded queue, so increasing forceToProcess would be a solution.
 
-== Clearlog:
+=== Clearlog:
 ```
     keepLogDays: -1
 ```
@@ -63,44 +58,32 @@ How many days you want to keep the log before it's deleted. `-1` means forever.
 ```
 Toggles whether dump to log to a file before deleting. The dump files are stpred in `plugins/LogBlock/dump`. Doesn't work for remote MySQL server. Disable if you get MySQL errors `at Clearlog`
 
-== Logging:
+=== Logging:
 ```
-    logBlockCreations: true
-    logBlockDestroyings: true
-```
-Should be self-explanatory, includes buckets.
-```
-    logFire: false
-```
-Logs burned blocks. Currently not as the player who started the fire, but as player `Fire`.
-```
-    logExplosions: false
     logCreeperExplosionsAsPlayerWhoTriggeredThese: false
 ```
-Logs exploded blocks, regardless whether TNT, a creeper or a ghast caused the explosion. Logged as players `TNT`, `Creeper` and `Ghast` or, for creepers, as the player who triggered it (when enabled).
+Logs creeper explosions under the name of the player who triggered the creeper. You can't use `/lb player creeper` then!
+
 ```
-    logLeavesDecay: false
-```
-Logs decayed leaves as player `LeavesDecay. Warning: Will cause lots of log, that uses space in your database but won't ever really be needed.`
-```
-    logSignTexts: false
-```
-Logs the text of placed signs as additional info.
-```
-    logLavaFlow: false
-```
-Logs lava flow, replaced water and created cobble. Logged as player `LavaFlow`.
-```
-    logChestAccess: false
-```
-Logs what someone took from, or put in a chest, dispencer or furnace.
-```
-    logKills: false
     logKillsLevel: PLAYERS
 ```
-Logs kills. Only for statistical use. Possible values for `logKillsLevel` are `PLAYERS` (logs player kills), `MONSTERS` (logs monster killed players and vice versa) and `ANIMALS` (logs previous and killed animals).
+There are three log levels:
 
-== Rollback:
+* PLAYERS - Only players who killed another player
+* MONSTERS - Players and monsters
+* ANIMALS - Logs every kill
+
+```
+    hiddenPlayers: []
+```
+The players listed there won't get logged. Not recommended to use!
+```
+    hiddenBlocks:
+    - 0
+```
+These blocks are ignored for logging. Not recommended, except you don't use rollbacks. Air must be there.
+
+=== Rollback:
 ```
     replaceAnyway:
     - 8 //Water
@@ -119,7 +102,7 @@ Block types that are considered as spreading naturally and will be replaced at r
 ```
 Blocks that are considered as harmful and shouldn't spawn again.
 
-== Lookup:
+=== Lookup:
 ```
     defaultDist: 20
     defaultTime: 30 minutes
@@ -136,11 +119,59 @@ Tools id for lookup and are given with `/lb tool` or `/lb toolblock`.
 ```
 Defult queries for tools. See [[Params]] for more info.
 
-== Questioner:
+=== Questioner:
 ```
     askRedos: true
     askClearLogs: true
     askRollbacks: true
-    askSavequeueBeforeRollback: true
+    askClearLogAfterRollback: true
 ```
 Toggles whether LogBlock will ask `Are you sure?` before doing something.
+
+== World Config
+```
+table: lb-main
+```
+The table this world is logged into.
+```
+logBlockCreations: true
+logBlockDestroyings: true
+```
+Should be self-explanatory, includes bucket usage and blocks washed away.
+```
+logFire: false
+```
+Logs burned blocks. Not as the player who started the fire, but as player `Fire`.
+```
+logExplosions: false
+```
+Logs exploded blocks, regardless whether TNT, a creeper or a ghast caused the explosion. Logged as players `TNT`, `Creeper` and `Ghast`.
+```
+logLeavesDecay: false
+```
+Logs decayed leaves as player `LeavesDecay. Warning: Will cause lots of log, that uses space in your database.
+```
+logSignTexts: false
+```
+Logs the text of placed signs as additional info.
+```
+logChestAccess: false
+```
+Logs what someone took from, or put into a chest, dispencer or furnace.
+```
+logKills: false
+```
+Logs kills. Only for statistical use, there is at the moment no way to lookup.
+```
+logChat: false
+```
+Logs chat and commands. There is at the moment no way to lookup, besides you poking around in the database at your own.
+```
+logButtonsAndLevers: true
+```
+Log pressed buttons and switched levers
+```
+logWaterFlow: false
+logLavaFlow: false
+```
+Log water, lava, cobble and obsidian blocks creaded by Water/Lava spread. Recommended is to log Lava but not water, as it causes a huge amount of data.  Logged as players `WaterFlow` and `LavaFlow`.
