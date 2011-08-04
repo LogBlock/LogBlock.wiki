@@ -44,6 +44,10 @@ params.bct = BlockChangeType.CREATED;
 params.limit = -1;
 params.minutes = 1440;
 params.world = getServer().getWorlds().get(0);
+params.needDate = true;
+params.needType = true;
+params.needData = true;
+params.needPlayer = true;
 try {
 	for (BlockChange bc : logblock.getBlockChanges(params))
 		System.out.println(bc.toString());
@@ -63,6 +67,17 @@ Modify the params as you need. The variables expedient to manipulate are:
 * Selection sel
 * List<Integer> types
 * World world
+
+You have to specify the columns you need (otherwise they'll get filled with `0` or `null`:
+
+* needId - The id column of the main table
+* needDate - The date
+* needType - type and replaced columns
+* needData - data column
+* needPlayer - joined playerName column from `lb-players` 
+* needCoords - x,y and z columns
+* needSignText - All rows from -sign table
+* needChestAccess - All rows from -chest table
 
 Most act like the imgame parameters. For further understanding, have a look at the source:
 [[https://github.com/DiddiZ/LogBlock/blob/master/src/de/diddiz/LogBlock/QueryParams.java]]
