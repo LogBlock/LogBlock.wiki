@@ -1,0 +1,50 @@
+=== /lb player DiddiZ
+
+```SQL
+SELECT date, replaced, type, data, playername, signtext, itemtype, itemamount, itemdata
+FROM `lb-main`
+INNER JOIN `lb-players` USING (playerid)
+LEFT JOIN `lb-main-sign` USING (id)
+LEFT JOIN `lb-main-chest` USING (id)
+WHERE playername = 'DiddiZ'
+ORDER BY date DESC, id DESC
+LIMIT 1500;
+```
+
+=== /lb player DiddiZ type stone created
+
+```SQL
+SELECT date, replaced, type, data, playername
+FROM `lb-main`
+INNER JOIN `lb-players` USING (playerid)
+WHERE playername = 'DiddiZ' AND type <> replaced AND replaced = 1
+ORDER BY date DESC, id DESC
+LIMIT 1500;
+```
+
+=== /lb player DiddiZ sum blocks
+
+```SQL
+SELECT  TYPE , SUM(created)  AS created, SUM(destroyed)  AS destroyed
+FROM (
+    (
+        SELECT  TYPE , count(type)  AS created, 0 AS destroyed
+        FROM  `lb-main`
+        INNER  JOIN  `lb-players`
+        USING (playerid)
+        WHERE playername =  'DiddiZ'
+        AND  TYPE  >0
+        GROUP  BY  TYPE
+    )  UNION (
+        SELECT replaced AS
+        TYPE , 0 AS created, count(replaced)  AS destroyed
+        FROM  `lb-main`
+        INNER  JOIN  `lb-players`
+        USING (playerid)
+        WHERE playername =  'DiddiZ'
+        AND replaced >0
+        GROUP  BY replaced)
+    ) AS t
+GROUP  BY  TYPE  ORDER  BY SUM(created)  + SUM(destroyed)  DESC
+LIMIT 15;
+```
