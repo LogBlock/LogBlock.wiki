@@ -1,4 +1,4 @@
-Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection arent available. You can escape a word which would normally be catched as keyword using doubleqoutes (`"`), e.g: `/lb world "world"`
+Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection aren't available. You can escape a word which would normally be caught as keyword using double quotes (`"`), e.g: `/lb world "world"`
 
 * *`player [name1] <name2> <name3> ...`* +
 To look after one or more players, also environment players like `Fire` or `LavaFlow`
@@ -13,7 +13,7 @@ To look only for block creations/breaks
 * *`chestaccess`* +
 To look only for chestaccesses
 * *`since [timespec]`* +
-To look only for block changes newer than the specified time. Accepted syntaxes are: +
+To look only for block changes newer than the specified time. Accepted syntax's are: +
 LB time format: `4 minutes`, `5 hours`, `6 days` +
 BB time format: `4m5h6d`, `5d40m`, `7m` +
 DateTime: `12:00:00`, `22.05.2011`, `12:00:00 22.05.2011 +`
@@ -23,13 +23,13 @@ To look only for block changes older than specified time. Same format like since
 * *`limit [count]`* +
 How many rows to show. Default is 15.
 * *`sum [none|blocks|players]`* +
-To sum up the result. `none` is default. `none` means all singke block changes are listed, `block` means to group by block types and `players` to group by players.
+To sum up the result. `none` is default. `none` means all single block changes are listed, `block` means to group by block types and `players` to group by players.
 * *`world [worldname]`* +
-Selects the world. Required for console commands. Allows to lookup in a different world. 
+Selects the world. Required for console commands. Allows to look up in a different world. 
 * *`asc`, `desc`* +
 Change the order of displayed log.
 * *`coords`* +
-Displays also block coordiantes. Only affects lookup and writelogfile commands.
+Displays also block coordinates. Only affects look up and writelogfile commands.
 * *`silent`* +
 No questions and displayed messages are reduces to a minimum.
 * *`last`* +
