@@ -21,7 +21,7 @@ Toggles whether the tool block is enabled or not
 * *`/lb toolblock [params]`* +
 Binds a new query to the tool. This affects only you and works until server reload/restart.
 * *`/lb savequeue`* +
-Saves all block changes immediately into database. Usefull for rollbacks after huge fires.
+Saves all block changes immediately into database. Useful for rollbacks after huge fires.
 * *`/lb lookup [params]`, `/lb [params]`* +
 Shows you the result of a query.
 * *`/lb writelogfile [params]`* +
