@@ -177,3 +177,8 @@ logWaterFlow: false
 logLavaFlow: false
 ```
 Log water, lava, cobble and obsidian blocks creaded by Water/Lava spread. Recommended is to log Lava but not water, as it causes a huge amount of data.  Logged as players `WaterFlow` and `LavaFlow`.
+```
+logSnowForm: false
+logSnowFade: false
+```
+Log snow and ice block created by weather or destroyed by heat sources like lava, fire and torches. Logged as players `SnowForm` and `SnowFade`.
