@@ -26,6 +26,15 @@ Saves all block changes immediately into database. Useful for rollbacks after hu
 Shows you the result of a query.
 * *`/lb writelogfile [params]`* +
 Write the result of a query into a log file to "/plugins/LogBlock/log". The layout is similar to the message from the wood pickaxe. If no results were found, the log file will be empty
+* *`/lb tp [number]`* +
+Teleports you to the location of a block change in the last lookup or rollback errors. To be able to teleport to lookup results you have to use coords param for the lookup, eg:
+```
+/lb player diddiz destroyed diamond_ore coords
+/lb tp 1
+/lb tp 2
+/lb page 5
+/lb tp 62
+```
 * *`/lb tp [params]`* +
 Teleports you to the location of a block change. E.g. `/lb tp player diddiz` teleports you to the last blockchange of player diddiz.
 * *`/lb rollback [params]`, `/lb undo [params]`, `/lb rb [params]`* +
