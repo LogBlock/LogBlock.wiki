@@ -12,12 +12,12 @@ To look only for certain block typed
 To look only for block creations/breaks
 * *`chestaccess`* +
 To look only for chestaccesses
-* *`since [timespec]`* +
+* *`since [timespec]`, `time [timespec]` * +
 To look only for block changes newer than the specified time. Accepted syntax's are: +
 LB time format: `4 minutes`, `5 hours`, `6 days` +
 BB time format: `4m5h6d`, `5d40m`, `7m` +
-DateTime: `12:00:00`, `22.05.2011`, `12:00:00 22.05.2011 +`
-(for a date without a time 0am is assumed, for a time without date the current date) +
+DateTime: `12:00:00`, `22.05.2011`, `12:00:00 22.05.2011` +
+(for a date without a time 0 am is assumed, for a time without date the current date) +
 * *`before [timespec]`* +
 To look only for block changes older than specified time. Same format like since param.
 * *`limit [count]`* +
