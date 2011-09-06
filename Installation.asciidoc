@@ -28,11 +28,8 @@ Enable the things you want to log. Some can produce huge amounts of (in most cas
 loggedWorlds:
 - world
 - world_nether
-tables:
-- lb-main
-- lb-nether
 ```
-List under `loggedWorlds` all worlds you want to log. LogBlock logs each world in a different table, so you have to specify in which table a world should be logged. In the default example above, all actions from `world` would go into table `lb-main`. Amongst other things, this allows you have multiple minecraft servers with a world `world` logging into the same db. The count of entries in `loggedWorlds` has to be equal to the count of entries in `tables`.
+List under `loggedWorlds` all worlds you want to log.
 . Copy the whole content from the `config.yml` and check it for validity with a http://yaml-online-parser.appspot.com/[YAML parser].
 . Start LogBlock
 
