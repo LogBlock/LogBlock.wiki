@@ -12,7 +12,7 @@ consumer:
 * Temporarily peak due to forest fires, huge explosions or massive fluid flow +
 Don't worry, it'll be processed soon.
 * The queue processes really slow +
-May be due to high cpu load, or something. You see a queue gets build up slowly and takes ages to process at shutdown:
+May be due to high cpu load, or something. You see a queue gets built up slowly and takes ages to process at shutdown:
 ```
 consumer:
     forceToProcessAtLeast: 25
@@ -34,7 +34,7 @@ See [[MySQL-Connection-Problems]]
 Either change the url in the config to an existing db or create a new one called like the unknown one in error message.
 
 === SQLException: near "AUTO_INCREMENT"
-This is the same error like Unkown database. See above.
+This is the same error like Unknown database. See above.
 
 === DataFormatException: worldNames or worldTables not set properly
 Make sure worldTables and worldTables have an equal count of entries and do contain entries at all. See [[Installation]] for correct setup. Each world needs a table!
@@ -67,6 +67,9 @@ The 'missing' changes are blocks that have been modified later by another player
 
 === I try to rollback something, but it says every time: "0 block changes found"
 You are probably doing the command wrong (`/lb rollback player diddiz since 5 minutes`).
-Make sure there is log to rollback. Check with wood pickaxe / bedrock whether theres even log.
+Make sure there is a log to rollback. Check with wood pickaxe / bedrock whether there's even a log.
 Maybe you are using a too short time span.
 If all doesn't help, ask me what's wrong, providing the following informations: Used command, answer from LB (`searching block changes ...`), whether there's log for the blocks and whether console error occured.
+
+=== It tries to rollback a different player.
+Specify the exact player with <>s: `/lb rollback player <player>` .
