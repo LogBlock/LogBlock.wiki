@@ -63,7 +63,7 @@ SQLite has some nasty locks, so LB would have to handle everything with just one
 
 == Rollback Issues:
 === It says something like "Undid 224 of 287 changes (o errors, 0 blacklist collisions)" - It never does it all
-The 'missing' changes are blocks thar have been modified later by another player. E.g: I destroy a wood block, and soneone places cobble later. When I rollback my changes, LB expects air there, but now is there cobble, so LB don't respawns the wood to avoid destroying of someones buildings, only because he build there, where a griefer did something.
+The 'missing' changes are blocks that have been modified later by another player. E.g: I destroy a wood block, and someone places cobble later. When I rollback my changes, LB expects air there, but now there is  cobble, so LB doesn't respawn the wood to avoid destroying someone's building, only because he built there, where a griefer destroyed blocks.
 
 === I try to rollback something, but it says every time: "0 block changes found"
 You are probably doing the command wrong (`/lb rollback player diddiz since 5 minutes`).
