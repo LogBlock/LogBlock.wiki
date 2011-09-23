@@ -27,7 +27,7 @@ port=3306
 * The user might not have sufficient rights on the database. Grant all privileges to the user with this query: `GRANT ALL PRIVILEGES ON <database> TO '<user>'@'localhost';` The quotes around user and host are necessary. If you've a remote server, use `'%'` instead of `'localhost'`
 
 == Creating Tables Manually
-Execute the following sql queries to create manually:
+Execute the following sql queries to create manually. Replace main with the actual name the table you specified in world config.
 ```MySQL
 CREATE TABLE `lb-players` (playerid SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT, playername varchar(32) NOT NULL DEFAULT '-', PRIMARY KEY (playerid), UNIQUE (playername));
 CREATE TABLE `lb-chat` (id INT UNSIGNED NOT NULL AUTO_INCREMENT, date DATETIME NOT NULL, playerid SMALLINT UNSIGNED NOT NULL, message VARCHAR(255) NOT NULL, PRIMARY KEY (id), KEY playerid (playerid), FULLTEXT message (message)) ENGINE=MyISAM;
