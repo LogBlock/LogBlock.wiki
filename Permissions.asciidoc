@@ -2,10 +2,10 @@ LogBlock supports Bukkit Permissions, http://forums.bukkit.org/threads/5974[Perm
 
 * *`logblock.*`* +
 Allows all LogBlock related commands. Be careful!
-* *`logblock.tool`* +
+* *`logblock.tools.tool`* +
 Default: true +
 Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
-* *`logblock.toolblock`* +
+* *`logblock.tools.toolblock`* +
 Default: true +
 Allows using the tool block (the bedrock block) with default query (`toolBlockQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
 * *`logblock.lookup`* +
