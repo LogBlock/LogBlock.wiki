@@ -1,7 +1,7 @@
 LogBlock supports Bukkit Permissions, http://forums.bukkit.org/threads/5974[Permissions 2.7.4], Permissions 3 and the GroupManager permissions bridge.
 
 * *`logblock.*`* +
-Allows all LogBlock related commands. Be careful!
+Allows all LogBlock related commands, except the tool ones. Be careful!
 * *`logblock.tools.tool`* +
 Default: true +
 Allows using the tool (the woodpickaxe) with default query (`toolQuery` in config). To set a custom query `logblock.lookup` permissions is required. Harmless, everyone can have this.
