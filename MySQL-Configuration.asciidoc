@@ -7,7 +7,7 @@ Here are some MySQL config options important to LB with explanations. Replace or
 port=3306
 
 #Choose MYISAM or INNODB, MYISAM is recommended when logging chat due to fulltext indices.
-default-storage-engine=INNODB
+default-storage-engine=MYISAM
 
 #Increase this, if you are getting "Too many connection errors"
 max_connections=100
