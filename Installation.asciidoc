@@ -21,8 +21,6 @@ Set the name of your database. A database like `minecraft` would make sense, if 
 Set the actual user name for the database. Although you can, you should always try to avoid to use the root user.
 * `password: pass` +
 Set the actual password of the MySQL user you defined as username. Again, you should avoid using no password.
-* logging: +
-Enable the things you want to log. Some can produce huge amounts of (in most cases) unnecessary log, e.g: LeavesDecay. Only log kills, when you've webstats, doesn't have any function ingame.
 * And last:
 ```yaml
 loggedWorlds:
