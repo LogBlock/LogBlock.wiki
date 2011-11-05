@@ -74,7 +74,7 @@ WHERE action = 16 AND world = 0;
 === Sign texts
 ```SQL
 INSERT INTO `lb-main-sign` (id, signtext)
-SELECT lb.id, REPLACE(bb.data, '`', '\0')
+SELECT lb.id, REPLACE(bb.data, '`', '\\0')
 FROM bbdata as bb
 INNER JOIN bbusers ON bb.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
