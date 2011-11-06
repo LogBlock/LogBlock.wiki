@@ -22,7 +22,7 @@ SELECT FROM_UNIXTIME(date) AS date, playerid, type, data, x, y, z
 FROM bbdata 
 INNER JOIN bbusers ON bbdata.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
-WHERE action = 0 AND world = 0;
+WHERE action = 1 AND world = 0;
 ```
 
 === Placed Blocks
@@ -32,7 +32,7 @@ SELECT FROM_UNIXTIME(date) AS date, playerid, type, data, x, y, z
 FROM bbdata 
 INNER JOIN bbusers ON bbdata.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
-WHERE action = 1 AND world = 0;
+WHERE action = 2 AND world = 0;
 ```
 
 === Flint and Steel Usage
@@ -42,7 +42,7 @@ SELECT FROM_UNIXTIME(date) AS date, playerid, 51, x, y, z
 FROM bbdata
 INNER JOIN bbusers ON bbdata.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
-WHERE action = 14 AND world = 0;
+WHERE action = 15 AND world = 0;
 ```
 
 === Burned blocks
@@ -51,7 +51,7 @@ INSERT IGNORE INTO `lb-players` (playername) VALUES ('Fire');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, (SELECT playerid FROM `lb-players` WHERE playername = 'Fire'), type, data, x, y, z
 FROM bbdata
-WHERE action = 19 AND world = 0;
+WHERE action = 20 AND world = 0;
 ```
 
 === TNT
@@ -60,7 +60,7 @@ INSERT IGNORE INTO `lb-players` (playername) VALUES ('TNT');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, (SELECT playerid FROM `lb-players` WHERE playername = 'TNT'), type, data, x, y, z
 FROM bbdata
-WHERE action = 15 AND world = 0;
+WHERE action = 16 AND world = 0;
 ```
 
 
@@ -70,7 +70,7 @@ INSERT IGNORE INTO `lb-players` (playername) VALUES ('Creeper');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, (SELECT playerid FROM `lb-players` WHERE playername = 'Creeper'), type, data, x, y, z
 FROM bbdata
-WHERE action = 16 AND world = 0;
+WHERE action = 17 AND world = 0;
 ```
 
 === Sign texts
@@ -80,7 +80,7 @@ SELECT lb.id, REPLACE(bb.data, '`', '\\0')
 FROM bbdata as bb
 INNER JOIN bbusers ON bb.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
-LEFT JOIN `lb-main` AS lb USING (x, y, z) WHERE (lb.type = '63' OR lb.type = '68') AND bb.action = 12 AND bb.world = 0;
+LEFT JOIN `lb-main` AS lb USING (x, y, z) WHERE (lb.type = '63' OR lb.type = '68') AND bb.action = 13 AND bb.world = 0;
 ```
 
 === Chest Access (only opening of a container)
@@ -90,5 +90,5 @@ SELECT FROM_UNIXTIME(date) AS date, playerid, type AS replaced, type, x, y, z
 FROM bbdata 
 INNER JOIN bbusers ON bbdata.player = bbusers.id
 INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
-WHERE action = 18 AND world = 0;
+WHERE action = 19 AND world = 0;
 ```
