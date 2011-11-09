@@ -29,3 +29,6 @@ Allows to see oneselfs stats with `/lb me`. Harmless, everyone can have this.
 * *`logblock.ignoreRestrictions`* +
 Default: op +
 Allows to ignore the rollback restrictions `rollback.maxTime` and `rollback.maxArea`.
+* *`logblock.spawnTools`* +
+Default: true +
+Allows to spawn tools. Doesn't affect permissions to use the tool.
