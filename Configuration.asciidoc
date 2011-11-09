@@ -7,7 +7,7 @@ loggedWorlds:
 ```
 Names of the worlds you want to log. Use the exact name like in `server.properties`, including path.
 ```
-version: '1.25'
+version: '1.40'
 ```
 Doesn't mean anything. It's the version the config is created under and won't update always when LB gets updated. Don't worry.
 
@@ -50,9 +50,15 @@ The consumer will run until the queue is empty or `timePerRun` is exeeded. Defau
 
 === Clearlog:
 ```
-    keepLogDays: -1
+    enableAutoClearLog: false
+    auto:
+    - world "world" before 365 days all
+    - world "world" player lavaflow waterflow leavesdecay before 7 days all
+    - world world_nether before 365 days all
+    - world world_nether player lavaflow ghast before 7 days all
+    - world "world" player diddiz all
 ```
-How many days you want to keep the log before it's deleted. `-1` means forever.
+All listed lines will be used as params for auto clearlog commands. You can use all commands also work in console. You always have to specify the world. Remember `all` means block place, break and chest access. Other useful params: type, created, destroyed.
 ```
     dumpDeletedLog: true
 ```
