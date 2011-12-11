@@ -6,8 +6,6 @@ http://insane-architects.net/?page=lbstats[insane-architects.net] +
 image:http://abload.de/img/lbwebstats3ial.png[preview] +
 http://stats.minr.org/[stats.minr.org] +
 image:http://stats.minr.org/screen.png[preview]
-http://mc.stats.kittencraft.tk/[kittencraft.tk]
-image:http://downloads.kittencraft.tk/img/webstats[preview]
 
 _If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
 
