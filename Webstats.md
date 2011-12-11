@@ -2,10 +2,10 @@
 https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation[LogBlockWebStats]
 
 == Examples:
-_[http://insane-architects.net/?page=lbstats](insane-architects.net)
+* [http://insane-architects.net/?page=lbstats](insane-architects.net)
 ![preview](http://h3.abload.de/img/lbwebstats3ial.png)
 
-_[http://stats.minr.org/](stats.minr.org)
+* [http://stats.minr.org/](stats.minr.org)
 ![preview](http://stats.minr.org/screen.png)
 
 _If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
