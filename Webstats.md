@@ -4,7 +4,7 @@ https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation[LogBlockWebStats]
 == Examples:
 [http://insane-architects.net/?page=lbstats](insane-architects.net)
 ![preview](http://h3.abload.de/img/lbwebstats3ial.png)
-
+<br>
 [http://stats.minr.org/](stats.minr.org)
 ![preview](http://stats.minr.org/screen.png)
 
