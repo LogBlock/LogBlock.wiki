@@ -1,5 +1,5 @@
 == Where to get:
-https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation[LogBlockWebStats]
+[LogBlockWebStats](https://github.com/DiddiZ/LogBlockWebStats/wiki/Installation)
 
 == Examples:
 
