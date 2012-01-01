@@ -37,7 +37,7 @@ To get a list of all queue methods have a look at the javadoc: +
 
 == How to get block history from LogBlock
 ```java
-LogBlock logblock = getServer().getPluginManager().getPlugin("LogBlock");
+LogBlock logblock = (LogBlock)getServer().getPluginManager().getPlugin("LogBlock");
 QueryParams params = new QueryParams(logblock);
 params.setPlayer("DiddiZ");
 params.bct = BlockChangeType.CREATED;
