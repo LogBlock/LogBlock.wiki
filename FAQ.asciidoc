@@ -47,8 +47,8 @@ ALTER TABLE `lb-world` CHANGE `x` `x` MEDIUMINT( 6 ) NOT NULL;
 ALTER TABLE `lb-world` CHANGE `z` `z` MEDIUMINT( 6 ) NOT NULL;
 ```
 
-=== MySQLIntegrityConstraintViolationException: Duplicate entry '<number>' for key 1
-Execute the following SQL commands: (replace lb-main with the actual name of the table. If you are not sure which table is corrupted, execute for all tables, it won't hurt. Best to shut the server down before.)
+=== MySQLIntegrityConstraintViolationException: Duplicate entry '<number>' for key PRIMARY
+Likely your MySQL server crashed recenty and so your database is corrupted. In most cases this is fixable by executing the following SQL commands: (replace <table> with the actual name of the table. If you are not sure which table is corrupted, execute for all tables, it won't hurt. Best to shut the server down before.)
 ```SQL
 REPAIR TABLE `<table>`;
 ANALYZE TABLE `<table>`;
