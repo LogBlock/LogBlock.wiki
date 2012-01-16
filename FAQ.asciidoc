@@ -43,7 +43,7 @@ Make sure worldTables and worldTables have an equal count of entries and do cont
 Your world is has a larger radius than 32,767 block. Either you limit you map to a radius of 32k blocks, or you change the data types of the colums x and z from SMALLINT to MEDIUMINT, which allows you a radius of 8,388,607 blocks. If that wouldn't be enough you can also use INT (radius of 2,147,483,647 blocks). This should also result in a 9% rsp. 18% larger database.
 ```SQL
 USE `minecraft`;
-ALTER TABLE `lb-world` MOIDIFY x MEDIUMINT NOT NULL;
+ALTER TABLE `lb-world` MODIFY x MEDIUMINT NOT NULL;
 ALTER TABLE `lb-world` MODIFY z MEDIUMINT NOT NULL;
 ```
 
