@@ -40,14 +40,14 @@ Stands for all parameters of the last command. It's possible to extend it and to
 * *`chat`* +
 Switch to chat lookup mode. You can use the params player, since, before and search.
 * *`search`, `match`* +
-Search the chat table for som words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html. +
+Search the chat table for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html. +
 * *`loc`, `location`* _(v1.51+)_ +
 Specify a single block, like `loc 45 -12 64` or `loc -123:265:70` +
 Example: +
 `/lb chat player diddiz search home` +
 or +
 `/lb chat player diddiz search tree home` +
-will search for all messages by player diddiz containing the words tree OR home. +
+Will search for all messages by player diddiz containing the words tree OR home. +
 `/lb chat player diddiz search +tree +home` +
 Same as previous, but both words have to appear. +
 `/lb chat player diddiz search tree -home` +
