@@ -163,7 +163,7 @@ Logs the text of placed signs as additional info.
 ```
 logChestAccess: false
 ```
-Logs what someone took from, or put into a chest, dispencer or furnace.
+Logs what someone took from, or put into a chest, dispenser or furnace.
 
 http://forums.bukkit.org/threads/29259[Spout plugin] is required. It will be installed automatically when you enable chest logging.
 ```
