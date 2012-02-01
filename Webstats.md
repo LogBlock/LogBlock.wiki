@@ -9,9 +9,6 @@
 * [stats.minr.org](http://stats.minr.org/)
 ![preview](http://stats.minr.org/screen.png)
 
-* [bwitzcraft.tk](http://mc.stats.bwitzcraft.tk/)
-![preview](http://downloads.bwitzcraft.tk/img/webstats.png)
-
 _If you've own webstats using LogBlock, add a link, or tell me about so I can do it_
 
 == For developers:
