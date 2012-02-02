@@ -1,1 +1,1 @@
-I CANT FUCKING DO IT!
+Please see [https://github.com/DiddiZ/LogBlock/wiki/Configuration|Configuration] for how to install and use Logblock.
