@@ -8,5 +8,13 @@ Rolls back a creeper explosion.
 Teleports you to the last started fire.
 * *`/lb block fire created sum p`* +
 Lists all players who started a fire
+* *`/lb rb player TNT area 10`* +
+Rolls back TNT damage.
+* *`/lb rb last`* +
+Re-runs the last command that you used.
+* *`/lb undo last`* +
+Undos your last rollback.
+* *`/lb redo last`* +
+Redos your last rollback.
 
 May be extended :)
