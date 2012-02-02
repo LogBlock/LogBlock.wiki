@@ -1,1 +1,1 @@
-Please see [https://github.com/DiddiZ/LogBlock/wiki/Configuration|Configuration] for how to install and use Logblock.
+Please see <https://github.com/DiddiZ/LogBlock/wiki/Configuration> for how to install and use Logblock.
