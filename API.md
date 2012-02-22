@@ -1,6 +1,6 @@
 == How to log own block changes
 
-Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jar to the classpath.
+Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jar to the classpath. _Javadocs are currently not available for the LogBlock API._
 
 You need the following imports:
 ```java
