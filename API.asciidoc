@@ -112,11 +112,11 @@ public class KingMidas extends JavaPlugin
 			pm.disablePlugin(this);
 			return;
 		}
-		pm.registerEvent(Type.PLAYER_INTERACT, new KMPlayerListener((LogBlock)plugin, Priority.Normal, this);
+		pm.registerEvents(new KMPlayerListener((LogBlock)plugin), this);
 	}
 }
 
-class KMPlayerListener extends PlayerListener
+class KMPlayerListener implements Listener
 {
 	private final Consumer consumer;
 
@@ -124,6 +124,7 @@ class KMPlayerListener extends PlayerListener
 		consumer = logblock.getConsumer();
 	}
 	
+        @EventHandler
 	public void onPlayerInteract(PlayerInteractEvent event) {
 	if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
 			consumer.queueBlockReplace(event.getPlayer().getName(), event.getClickedBlock().getState(), 41, (byte)0)
