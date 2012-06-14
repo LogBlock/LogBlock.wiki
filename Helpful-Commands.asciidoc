@@ -1,5 +1,7 @@
 * *`/lb sum p`* +
 Replacement for the old `/lb world`.
+* *`/lb lookup block fire created radius 20`* +
+Listing all placing of fire in radius 20.
 * *`/lb rb player <name> since <timespec>`* +
 Replacement for the old `/lb rollback player <name> <timespec>`.
 * *`/lb rb player creeper area 10`* +
