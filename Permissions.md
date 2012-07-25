@@ -1,37 +1,43 @@
-```permissions:
-    logblock.*:
-        description: Gives access to all LogBlock commands
-        children:
-            logblock.lookup: true
-            logblock.rollback: true
-            logblock.clearlog: true
-            logblock.hide: true
-            logblock.tp: true
-            logblock.me: true
-            logblock.ignoreRestrictions: true
-            logblock.spawnTools: true
-    logblock.lookup:
-        description: 'Grants access to /lb lookup commands and allows defining custom tool queries'
-        default: op
-    logblock.rollback:
-        description: 'Allows rollback, redo and write logfiles'
-        default: op
-    logblock.clearlog:
-        description: 'Allows to use /lb clearlog'
-        default: op
-    logblock.hide:
-        description: 'Allows to hide from logging'
-        default: op
-    logblock.tp:
-        description: 'Allows to use /lb tp'
-        default: op
-    logblock.me:
-        description: 'Allows to see oneselfs stats with /lb me'
-        default: true
-    logblock.ignoreRestrictions:
-        description: 'Allows to ignore the rollback restrictions rollback.maxTime and rollback.maxArea'
-        default: op
-    logblock.spawnTools:
-        description: 'Allows to spawn tools'
-        default: true
-```
+The LogBlock plugin uses permissions to ensure that only certain users are allowed to access commands. Any permissions plugin (such as Bukkit Permissions) that supports superperms is able to be used with LogBlock. Below is a list of all nodes. Additionally, information on the commands can be found on the [[commands]] page.
+
+* logblock.lookup
+
+    > Grants user access to /logblock lookup (Users can't use their tools without this node!)
+
+* logblock.rollback
+
+    > Grants user access to /logblock rollback
+
+* logblock.clearlog
+
+    > Grants user access to /logblock clearlog
+
+* logblock.hide
+
+    > Grants user access to /logblock hide (This hides all new edits by the user from the log [their edits won't get added to the queue]!)
+
+* logblock.tp
+
+    > Grants user access to /logblock tp
+
+* logblock.me
+
+    > Grants user access to /logblock me
+
+* logblock.ignoreRestrictions
+
+    > Grants user access to override all rollback and lookup restrictions
+
+* logblock.spawnTools
+
+    > Grants user access to spwn tools with /logblock <tool/toolblock>
+
+* logblock.\* (This grants all nodes below. **Only give this to people you absolutely trust!** For information on each node please see above)
+    * logblock.lookup
+    * logblock.rollback
+    * logblock.clearlog
+    * logblock.hide
+    * logblock.tp
+    * logblock.me
+    * logblock.ignoreRestrictions
+    * logblock.spawnTools
