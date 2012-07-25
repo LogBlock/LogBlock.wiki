@@ -20,11 +20,11 @@ All commands listed on this page are also usable through console with the except
 
     > Gives the player the lookup tool which is specified in the configuration. Additionally, the 'command imitation' of the tool is also specified in the configuration. **This is not usable from console.**
 
-* /lb tool <on|off>
+* /lb tool \<on|off\>
 
     > Sets the enabled state of the lookup tool respective of parameter specified. **This is not usable from console.**
 
-* /lb tool <params>
+* /lb tool \<params\>
 
     > Sets the 'command imitation' of the tool to the specified [[params]]. These only affect you _and are reset upon server reload or restart._ **This is not usable from console.**
 
@@ -32,11 +32,11 @@ All commands listed on this page are also usable through console with the except
 
     > Gives the player the lookup toolblock which is specified in the configuration. Additionally, the 'command imitation' of the tool is also specified in the configuration. **This is not usable from console.**
 
-* /lb toolblock (or tb) <on|off>
+* /lb toolblock (or tb) \<on|off\>
 
     > Sets the enabled state of the lookup toolblock respective of parameter specified. **This is not usable from console.**
 
-* /lb toolblock (or tb) <params>
+* /lb toolblock (or tb) \<params\>
 
     > Sets the 'command imitation' of the toolblock to the specified [[params]]. These only affect you _and are reset upon server reload or restart._ **This is not usable from console.**
 
@@ -44,39 +44,39 @@ All commands listed on this page are also usable through console with the except
 
     > Forces all changes currently waiting in the queue to save to the database (this is still done async [on its own thread]). This may be useful for rollbacks after forest fires.
 
-* /lb writelogfile <params>
+* /lb writelogfile \<params\>
 
     > Writes result of query using [[params]] specified to a log file located at `/plugins/LogBlock/log/*.log` where * is replaced with a friendly title. Additionally prints location of file to the user.
 
-* /lb [lookup] <params>
+* /lb [lookup] \<params\>
 
     > Prints result of query using [[params]] specified. The use of `lookup` in this command is not required.
 
-* /lb page <number>
+* /lb page \<number\>
 
     > Prints information contained on the page specified in the arguments from the last lookup. 
 
-* /lb <prev/next>
+* /lb \<prev/next\>
 
     > Prints information contained on the previous or next page from the from the last lookup.
 
-* /lb tp <number>
+* /lb tp \<number\>
 
     > Teleports the player to the location of a block change in the last lookup or rollback error. In order to teleport to results, the param `coords` is required to have been used in the last lookup or rollback. **This is not usable from console.**
 
-* /lb tp <params>
+* /lb tp \<params\>
 
     > Teleports the player to the location of the last recorded result of parameters supplied. Ex: `/lb tp player jamietech` teleports you to the location of the last recorded result by player `jamietech`. **This is not usable from console.**
 
-* /lb rollback (or rb, undo) <params>
+* /lb rollback (or rb, undo) \<params\>
 
     > Rolls back block changes, chest changes (if recorded), sign changes (if recorded) of the specified parameters. Will also print information about rollback after it is complete unless `silent` parameter is used.
 
-* /lb redo <params>
+* /lb redo \<params\>
 
     > Redoes block changes, chest changes (if recorded), sign changes (if recorded) of the specified parameters in backwards order. Will also print information about redo after it is complete unless `silent` parameter is used.
 
-* /lb clearlog <params>
+* /lb clearlog \<params\>
 
     > Deletes the log regarding the specified parameters. Cannot be undone unless `dumpDeletedLog` is enabled and the dump is imported. **It's highly recommended to perform a lookup first and then  use `/lb clearlog last` to avoid deleting the wrong log.**
 
