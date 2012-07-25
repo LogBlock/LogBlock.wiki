@@ -2,27 +2,27 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
 
 * logblock.lookup
 
-    > Grants user access to /logblock lookup (Users can't use their tools without this node!)
+    > Grants user access to /lb lookup (Users can't use their tools without this node!)
 
 * logblock.rollback
 
-    > Grants user access to /logblock rollback
+    > Grants user access to /lb rollback
 
 * logblock.clearlog
 
-    > Grants user access to /logblock clearlog
+    > Grants user access to /lb clearlog
 
 * logblock.hide
 
-    > Grants user access to /logblock hide (This hides all new edits by the user from the log [their edits won't get added to the queue]!)
+    > Grants user access to /lb hide (This hides all new edits by the user from the log [their edits won't get added to the queue]!)
 
 * logblock.tp
 
-    > Grants user access to /logblock tp
+    > Grants user access to /lb tp
 
 * logblock.me
 
-    > Grants user access to /logblock me
+    > Grants user access to /lb me
 
 * logblock.ignoreRestrictions
 
@@ -30,7 +30,7 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
 
 * logblock.spawnTools
 
-    > Grants user access to spwn tools with /logblock <tool/toolblock>
+    > Grants user access to spwn tools with /lb  <tool/toolblock>
 
 * logblock.\* (This grants all nodes below. **Only give this to people you absolutely trust!** For information on each node please see above)
     * logblock.lookup
