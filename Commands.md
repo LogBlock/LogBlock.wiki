@@ -1,82 +1,85 @@
-All commands are also accessible by console, except all tool commands, /lb tp and /lb hide, which doesn’t make any sense for console. [params] stands for a list of Params.
+All commands listed on this page are also usable through console with the exception of tool commands, 'tp' and 'hide'. Throughout this page the usage of `params` stands for a list of [[params]]. Additionally, arguments enclosed with square brackets (`[]`) are optional whilst arguments enclosed with 'pointy' brackets (`<>`) are required arguments. Furthermore, all commands that cannot be issued from console are denoted by a warning at the end of the description.
 
-    /lb help
-    Ingame help
+* /lb help
 
-    /lb params
-    List of all params
+    > Prints help information.
 
-    /lb commands
-    List of all commands
+* /lb params
 
-    /lb permissions
-    List of all LB related permissions you have
+    > Prints a full list of parameters.
 
-    /lb tool
-    Gives the lookup tool (default woodpickaxe)
+* /lb commands
 
-    /lb tool [on|off]
-    Toggles whether the tool is enabled or not
+    > Prints a full list of commands.
 
-    /lb tool [params]
-    Binds a new query to the tool. This affects only you and works until server reload/restart.
+* /lb permissions
 
-    /lb toolblock
-    Gives the block lookup tool (default bedrock)
+    > Prints a list of the LogBlock permissions assigned to you.
 
-    /lb toolblock [on|off]
-    Toggles whether the tool block is enabled or not
+* /lb tool
 
-    /lb toolblock [params]
-    Binds a new query to the tool. This affects only you and works until server reload/restart.
+    > Gives the player the lookup tool which is specified in the configuration. Additionally, the 'command imitation' of the tool is also specified in the configuration. **This is not usable from console.**
 
-    /lb savequeue
-    Saves all block changes immediately into database. Useful for rollbacks after huge fires.
+* /lb tool <on|off>
 
-    /lb lookup [params], /lb [params]
-    Shows you the result of a query.
+    > Sets the enabled state of the lookup tool respective of parameter specified. **This is not usable from console.**
 
-    /lb writelogfile [params]
-    Write the result of a query into a log file to "/plugins/LogBlock/log". The layout is similar to the message from the wood pickaxe. If no results were found, the log file will be empty
+* /lb tool <params>
 
-    /lb tp [number]
-    Teleports you to the location of a block change in the last lookup or rollback errors. To be able to teleport to lookup results you have to use coords param for the lookup, eg:
+    > Sets the 'command imitation' of the tool to the specified [[params]]. These only affect you _and are reset upon server reload or restart._ **This is not usable from console.**
 
-    /lb player diddiz destroyed block diamond_ore coords
-    /lb tp 1
-    /lb tp 2
-    /lb page 5
-    /lb tp 62
+* /lb toolblock (or tb)
 
-    /lb tp [params]
-    Teleports you to the location of a block change. E.g. /lb tp player diddiz teleports you to the last blockchange of player diddiz.
+    > Gives the player the lookup toolblock which is specified in the configuration. Additionally, the 'command imitation' of the tool is also specified in the configuration. **This is not usable from console.**
 
-    /lb rollback [params], /lb undo [params], /lb rb [params]
-    Rolls back block changes.
+* /lb toolblock (or tb) <on|off>
 
-    /lb redo [params]
-    Redoes block changes, counterpart of rollback.
+    > Sets the enabled state of the lookup toolblock respective of parameter specified. **This is not usable from console.**
 
-    /lb clearlog [params]
-    Deletes the log. Cannot be undone, except you have dumpDeletedLog enabled and import the dump. It’s highly recommended to do a lookup first, and call /lb clearlog last to avoid deleting accidentally wrong log.
+* /lb toolblock (or tb) <params>
 
-    /lb hide
-    Toggles hiding. No actions from a hidden player will be logged! Be careful!
+    > Sets the 'command imitation' of the toolblock to the specified [[params]]. These only affect you _and are reset upon server reload or restart._ **This is not usable from console.**
 
-Example Commands:
+* /lb savequeue
 
-thanks to tha d0ctor
+    > Forces all changes currently waiting in the queue to save to the database (this is still done async [on its own thread]). This may be useful for rollbacks after forest fires.
 
-`/lb rollback player fire since 1d3h` – rolls back fire 1 day 3 hours
+* /lb writelogfile <params>
 
-`/lb rollback player fire since 1d3h area 15` – rolls back fire 1 day 3 hours within a radius of 15 blocks
+    > Writes result of query using [[params]] specified to a log file located at `/plugins/LogBlock/log/*.log` where * is replaced with a friendly title. Additionally prints location of file to the user.
 
-`/lb rollback player thad0ctor since 1h` - rolls back thad0ctor 1 hour
+* /lb [lookup] <params>
 
-`/lb rollback player thad0ctor since 1d area 5` – rolls back thad0ctor actions for the last day within 5 blocks
+    > Prints result of query using [[params]] specified. The use of `lookup` in this command is not required.
 
-`/lb rollback area 10 since 1h30m` - rolls back all modifications within 10 blocks since the list 1 hours and 30 mins
+* /lb page <number>
 
-`/lb rollback area 10 before 06.11.2011` - roll back all changes in an area of 1o before June 11th, 2011
+    > Prints information contained on the page specified in the arguments from the last lookup. 
 
-`/lb rollback player thad0ctor since 05:36:00` - roll back all changes of thad0ctor since 05:36 (server time)
+* /lb <prev/next>
+
+    > Prints information contained on the previous or next page from the from the last lookup.
+
+* /lb tp <number>
+
+    > Teleports the player to the location of a block change in the last lookup or rollback error. In order to teleport to results, the param `coords` is required to have been used in the last lookup or rollback. **This is not usable from console.**
+
+* /lb tp <params>
+
+    > Teleports the player to the location of the last recorded result of parameters supplied. Ex: `/lb tp player jamietech` teleports you to the location of the last recorded result by player `jamietech`. **This is not usable from console.**
+
+* /lb rollback (or rb, undo) <params>
+
+    > Rolls back block changes, chest changes (if recorded), sign changes (if recorded) of the specified parameters. Will also print information about rollback after it is complete unless `silent` parameter is used.
+
+* /lb redo <params>
+
+    > Redoes block changes, chest changes (if recorded), sign changes (if recorded) of the specified parameters in backwards order. Will also print information about redo after it is complete unless `silent` parameter is used.
+
+* /lb clearlog <params>
+
+    > Deletes the log regarding the specified parameters. Cannot be undone unless `dumpDeletedLog` is enabled and the dump is imported. **It's highly recommended to perform a lookup first and then  use `/lb clearlog last` to avoid deleting the wrong log.**
+
+* /lb hide
+
+    > Toggles the players hidden status. **No actions from a hidden player will be logged from the point they are hidden t the point they are un-hidden. Be careful.** **This is not usable from console.**
