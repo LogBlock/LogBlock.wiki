@@ -14,4 +14,3 @@
 * [[MySQL Schema]]
 * [[Params]]
 * [[Permissions]]
-* [[SQL Queries]]
