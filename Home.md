@@ -9,7 +9,6 @@
 * [[Configuration]]
 * **[[FAQ]]**
 * [[Helpful Commands]]
-* [[Installation]]
 * [[MySQL Configuration]]
 * [[MySQL Connection Problems]]
 * [[MySQL Schema]]
