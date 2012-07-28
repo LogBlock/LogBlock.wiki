@@ -1,1 +1,0 @@
-Please see [[Configuration]] for more help until this page is fixed. Or join the IRC channel on irc.esper.net (#logblock).
