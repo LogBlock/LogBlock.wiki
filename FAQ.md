@@ -1,4 +1,7 @@
+# Permissions
 
+## Everyone has x permission! Help!
+Set `permissionDefault` in the configuration to `'FALSE'`.
 
 # Warnings
 
