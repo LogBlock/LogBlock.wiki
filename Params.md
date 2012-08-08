@@ -20,11 +20,11 @@ To look only for block creations/breaks
 To look only for chestaccesses
 
 * since [timespec], time [timespec] <br />
-To look only for block changes newer than the specified time. Accepted syntax’s are:
-LB time format: 4 minutes, 5 hours, 6 days
-BB time format: 4m5h6d, 5d40m, 7m
-DateTime: 12:00:00, 22.05.2011, 22.05.2011 12:00:00
-(for a date without a time 0 am is assumed, for a time without date the current date)
+To look only for block changes newer than the specified time. Accepted syntax’s are: <br />
+LB time format: 4 minutes, 5 hours, 6 days <br />
+BB time format: 4m5h6d, 5d40m, 7m <br />
+DateTime: 12:00:00, 22.05.2011, 22.05.2011 12:00:00 <br />
+(for a date without a time 0 am is assumed, for a time without date the current date) <br />
 
 * before [timespec]
 To look only for block changes older than specified time. Same format like since param. You can use since and before together to define a timespam.
@@ -48,10 +48,10 @@ Displays also block coordinates. Only affects look up and writelogfile commands.
 No questions and displayed messages are reduces to a minimum.
 
 * last
-Stands for all parameters of the last command. It’s possible to extend it and to overwrite, e.g:
-/lb player diddiz Displays blockchanges from of diddiz
-/lb last area Displays blockchanges of player diddiz within default radius
-/lb rollback last Rolls back blockchanges of player diddiz within default radius.
+Stands for all parameters of the last command. It’s possible to extend it and to overwrite, e.g: <br />
+/lb player diddiz Displays blockchanges from of diddiz <br />
+/lb last area Displays blockchanges of player diddiz within default radius <br />
+/lb rollback last Rolls back blockchanges of player diddiz within default radius. <br />
 
 * chat
 Switch to chat lookup mode. You can use the params player, since, before and search.
@@ -60,15 +60,14 @@ Switch to chat lookup mode. You can use the params player, since, before and sea
 Search the chat table for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html.
 
 * loc, location (v1.51+)
-Specify a single block, like loc 45 -12 64 or loc -123:265:70
-Example:
-/lb chat player diddiz search home
-or
-/lb chat player diddiz search tree home
-Will search for all messages by player diddiz containing the words tree OR home.
-/lb chat player diddiz search +tree +home
-Same as previous, but both words have to appear.
-/lb chat player diddiz search tree -home
-Find all with tree but without home.
-
+Specify a single block, like loc 45 -12 64 or loc -123:265:70 <br />
+Example: <br />
+/lb chat player diddiz search home <br />
+or <br />
+/lb chat player diddiz search tree home <br />
+Will search for all messages by player diddiz containing the words tree OR home. <br />
+/lb chat player diddiz search +tree +home <br />
+Same as previous, but both words have to appear. <br />
+/lb chat player diddiz search tree -home <br />
+Find all with tree but without home. <br />
 
