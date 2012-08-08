@@ -1,5 +1,5 @@
-Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection aren’t available. You can escape a word which would normally be caught as keyword using double quotes ( " ), e.g:
-/lb world "world"
+Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection aren’t available. You can escape a word which would normally be caught as keyword using double quotes ( " ), e.g: <br />
+`/lb world "world"`
 
 * player [name1] <name2> <name3> ...
 To look after one or more players, also environment players like Fire or LavaFlow
