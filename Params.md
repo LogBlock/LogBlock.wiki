@@ -69,3 +69,5 @@ Will search for all messages by player diddiz containing the words tree OR home.
 Same as previous, but both words have to appear.
 /lb chat player diddiz search tree -home
 Find all with tree but without home.
+
+
