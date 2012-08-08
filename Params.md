@@ -19,7 +19,7 @@ To look only for block creations/breaks
 * chestaccess
 To look only for chestaccesses
 
-* since [timespec], time [timespec]
+* since [timespec], time [timespec] <br />
 To look only for block changes newer than the specified time. Accepted syntax’s are:
 LB time format: 4 minutes, 5 hours, 6 days
 BB time format: 4m5h6d, 5d40m, 7m
