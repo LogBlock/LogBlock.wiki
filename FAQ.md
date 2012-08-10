@@ -5,6 +5,11 @@ Set `permissionDefault` in the configuration to `'FALSE'`.
 
 # Warnings
 
+## 2012-08-10 13:21:15 [SEVERE] [LogBlock Updater] Error:
+com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Table 'bukkit.lb-world' doesn't exist
+The table 'lb-world' doesn't exist in your LogBlock setup. For each table that does exist, run these commands in SQL (may take a while, run them each separately). After doing so set `'version'` in config.yml to `'1.57'` and your SQL has been 'updated'. _Note that if you already have modified your columns to allow for large enough integers, just update the config and don't worry about the table alteration._
+``ALTER TABLE `<name>` MODIFY x MEDIUMINT NOT NULL`` ``ALTER TABLE `<name>` MODIFY y SMALLINT NOT NULL`` ``ALTER TABLE `<name>` MODIFY z MEDIUMINT NOT NULL``
+
 ## [LogBlock Consumer] Queue overloaded. Size: <number>
 This means that the amount of blocks in the queue is higher than that of which can be processed and written into the database. The changes **aren't** lost, even if the server stops! Only a server crash will lead to the loss of the queue. The following are possible causes and solutions for this issue:
 
