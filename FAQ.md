@@ -3,6 +3,9 @@
 ## Everyone has x permission! Help!
 Set `permissionDefault` in the configuration to `'FALSE'`.
 
+## How do I skip the table upgrade in 1.57?
+Set `'version'` in config to `'1.57'`
+
 # Warnings
 
 ## 2012-08-10 13:21:15 [SEVERE] [LogBlock Updater] Error:
