@@ -26,7 +26,7 @@ The MySQL username. Try to avoid using root.
 
     password: pass
 
-Passwort for the MySQL user.
+Password for the MySQL user.
 
     database: minecraft
 
