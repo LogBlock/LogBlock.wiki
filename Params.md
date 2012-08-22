@@ -77,15 +77,15 @@ DateTime: `12:00:00`, `22.05.2011`, `22.05.2011` `12:00:00` <br />
 
     > Search the chat table for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html.
 
-Example: <br />
-`/lb chat player diddiz search home` <br />
-or <br />
-`/lb chat player diddiz search tree home` <br />
-Will search for all messages by player diddiz containing the words tree OR home. <br />
-`/lb chat player diddiz search +tree +home` <br />
-Same as previous, but both words have to appear. <br />
-`/lb chat player diddiz search tree -home` <br />
-Find all with tree but without home. <br />
+    > Example: <br />
+    > `/lb chat player diddiz search home` <br />
+    > or <br />
+    > `/lb chat player diddiz search tree home` <br />
+    > Will search for all messages by player diddiz containing the words tree OR home. <br />
+    > `/lb chat player diddiz search +tree +home` <br />
+    > Same as previous, but both words have to appear. <br />
+    > `/lb chat player diddiz search tree -home` <br />
+    > Find all with tree but without home. <br />
 
 * `loc`, `location` (v1.51+)
     > Specify a single block, like `loc 45 -12 64` or `loc -123:265:70` <br />
