@@ -32,6 +32,14 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
 
     > Grants user access to spwn tools with /lb  <tool/toolblock>
 
+* logblock.tools.toolblock
+
+    > Enables access to the "toolblock" tool
+
+* logblock.tools.tool
+
+    > Enables access to the "tool" lookup tool
+
 * logblock.\* (This grants all nodes below. **Only give this to people you absolutely trust!** For information on each node please see above)
     * logblock.lookup
     * logblock.rollback
@@ -41,3 +49,5 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
     * logblock.me
     * logblock.ignoreRestrictions
     * logblock.spawnTools
+    * logblock.tool.toolblock
+    * logblock.tool.tool
