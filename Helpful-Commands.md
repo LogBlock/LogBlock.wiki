@@ -34,4 +34,4 @@
 
 * `/lb redo last`
 
-    > Redos your last rollback.
+    > Redoes your last rollback.
