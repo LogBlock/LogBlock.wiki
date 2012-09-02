@@ -1,5 +1,5 @@
 # Welcome to the LogBlock wiki!
-**Are you looking to download the plugin? If so visit us [http://dev.bukkit.org/server-mods/logblock/](on dev bukkit)!**
+**Are you looking to download the plugin? If so visit us [on DevBukkit](http://dev.bukkit.org/server-mods/logblock/)!**
 
 ***
 
