@@ -127,8 +127,8 @@ class KMPlayerListener implements Listener
         @EventHandler
 	public void onPlayerInteract(PlayerInteractEvent event) {
 	if (event.getAction() == Action.LEFT_CLICK_BLOCK) {
-			consumer.queueBlockReplace(event.getPlayer().getName(), event.getClickedBlock().getState(), 41, (byte)0)
-			event.getClickedBlock().setTypeId(41)
+			consumer.queueBlockReplace(event.getPlayer().getName(), event.getClickedBlock().getState(), 41, (byte)0);
+			event.getClickedBlock().setTypeId(41);
 		}
 	}
 }
