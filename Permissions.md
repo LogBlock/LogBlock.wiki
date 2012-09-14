@@ -30,7 +30,7 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
 
 * logblock.spawnTools
 
-    > Grants user access to spwn tools with /lb  <tool/toolblock>
+    > Grants user access to spawn tools with /lb  <tool/toolblock>
 
 * logblock.tools.toolblock
 
