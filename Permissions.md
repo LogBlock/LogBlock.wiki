@@ -49,5 +49,5 @@ The LogBlock plugin uses permissions to ensure that only certain users are allow
     * logblock.me
     * logblock.ignoreRestrictions
     * logblock.spawnTools
-    * logblock.tool.toolblock
-    * logblock.tool.tool
+    * logblock.tools.toolblock
+    * logblock.tools.tool
