@@ -21,7 +21,7 @@ query_cache_size=0
 key_buffer_size=128M
 innodb_buffer_pool_size=256M
 
-#Must be disable to allow LB to connect ot the database.
+#Must be disable to allow LB to connect to the database.
 #skip-networking
 
 #Remote access
