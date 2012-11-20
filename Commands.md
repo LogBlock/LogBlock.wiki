@@ -85,4 +85,4 @@ All commands listed on this page are also usable through console with the except
     > Toggles the players hidden status. **No actions from a hidden player will be logged from the point they are hidden t the point they are un-hidden. Be careful.** **This is not usable from console.**
 
 * /lb me
-    > Allows seeing of your own stats with /lb me
+    > Shows you a 'statistical' view of your block changes. Shorthand for `/lb player <you> sum blocks`
