@@ -25,6 +25,10 @@ Params are used in most commands to define the search parameters. For console us
 
     > To look only for chestaccesses
 
+* `kills`
+
+    > Looks up kills assuming it is enabled in the config
+
 * `since [timespec]`, `time [timespec]`
 
     > To look only for block changes newer than the specified time. Accepted syntax’s are: <br />
