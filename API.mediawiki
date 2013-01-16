@@ -102,6 +102,12 @@ try {
 ```
 The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!).
 
+== Consumer filtering and manipulation ==
+Some functions of the Consumer can now be modified before they are logged (currently only Block logging is implemented). This functionality will not work however unless the server operator enables the calling of PreLogEvents.
+
+=== BlockChangePreLogEvent ===
+This event can be cancelled, thus, by using this you can filter out certain results with your plugin, for example you can cancel the logging of blocks in a spleef arena which gets reverted after every game.
+
 == Example King Midas Plugin ==
 ```java
 public class KingMidas extends JavaPlugin
