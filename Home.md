@@ -4,7 +4,7 @@
 ***
 
 * [[API]]
-* [[BigBrother Log Import]]
+* [[Log Import]]
 * [[Commands]]
 * [[Configuration]]
 * **[[FAQ]]**
