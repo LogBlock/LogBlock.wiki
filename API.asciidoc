@@ -1,4 +1,4 @@
-== How to log own block changes
+== How to log own block changes ==
 
 Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jar to the classpath.
 
@@ -10,9 +10,8 @@ import de.diddiz.LogBlock.LogBlock;
 
 Then, you have to declare a local variable for the consumer:
 ```java
-public class MyPlugin extends JavaPlugin
-{
-	private Consumer lbconsumer = null;
+public class MyPlugin extends JavaPlugin {
+    private Consumer lbconsumer = null;
 [...]
 ```
 
@@ -20,10 +19,9 @@ Next is to get an instance of the consumer:
 ```java
 @Override
 public void onEnable() {
-	final PluginManager pm = getServer().getPluginManager();
-	final Plugin plugin = pm.getPlugin("LogBlock");
-	if (plugin != null)
-		lbconsumer = ((LogBlock)plugin).getConsumer();
+    final PluginManager pm = getServer().getPluginManager();
+    final Plugin plugin = pm.getPlugin("LogBlock");
+    if (plugin != null) lbconsumer = ((LogBlock) plugin).getConsumer();
 [...]
 ```
 
@@ -48,9 +46,13 @@ params.needDate = true;
 params.needType = true;
 params.needData = true;
 params.needPlayer = true;
+
 try {
-	for (BlockChange bc : logblock.getBlockChanges(params))
-		System.out.println(bc.toString());
+    for (BlockChange bc : logblock.getBlockChanges(params)) {
+        System.out.println(bc.toString());
+    }
+} catch (SQLException ex) {
+    // Do nothing or throw an error if you want
 }
 ```
 Modify the params as you need. The variables expedient to manipulate are:
@@ -79,8 +81,8 @@ You have to specify the columns you need (otherwise they'll get filled with `0` 
 * needSignText - All rows from -sign table
 * needChestAccess - All rows from -chest table
 
-Most act like the imgame parameters. For further understanding, have a look at the source:
-[[https://github.com/DiddiZ/LogBlock/blob/master/src/de/diddiz/LogBlock/QueryParams.java]]
+Most act like the in game parameters. For further understanding, have a look at the source:
+[[https://github.com/LogBlock/LogBlock/blob/master/src/main/java/de/diddiz/LogBlock/QueryParams.java]]
 
 == How to do rollbacks:
 
@@ -90,17 +92,20 @@ QueryParams params = new QueryParams(logblock);
 params.setPlayer("DiddiZ");
 params.world = getServer().getWorlds().get(0);
 params.silent = true;
+
 try {
-	logblock.getCommandsHandler().new CommandRollback(logblock, params, true);
+    logblock.getCommandsHandler().new CommandRollback(logblock, params, true);
+} catch (Exception ex) {
+    // Do nothing or throw an error if you want
 }
 ```
 The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!). 
 
-== How write own listeners
+== How write own listeners ==
 
 _Not implemented yet, but a later implementation will work with queuing blocks_
 
-== Example King Midas Plugin
+== Example King Midas Plugin ==
 ```java
 public class KingMidas extends JavaPlugin
 {
