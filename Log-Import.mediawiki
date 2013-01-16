@@ -1,21 +1,23 @@
-Unlike LogBlock, BigBrother logs all data into one table. +
-Example: You want to import the world "world"
+== BigBrother ==
 
-. Look into table `bbworlds` and figure out which id the world "world" has.
-. Replace in all occurrences of "world = 0" in the sql queries below the "0" with the id from step 1.
-. Look into "plugins/LogBlock/config.yml" and figure out which tableName the world "world" uses (default `lb-main`).
-. Replace all occurrences of "lb-main" in the sql queries below with the table name from step 3.
-. Execute the queries separately. E.g. via phpMyAdmin or the MySQL console. You don't have to run all, except the first.
+Unlike LogBlock, BigBrother logs all data into one table.
 
-== Imports
+Example: You want to import the world "world". 
+#Look into table `bbworlds` and figure out which id the world "world" has. 
+#Replace in all occurrences of "world = 0" in the sql queries below the "0" with the id from step 1. 
+#Look into "plugins/LogBlock/config.yml" and figure out which tableName the world "world" uses (default `lb-main`). 
+#Replace all occurrences of "lb-main" in the sql queries below with the table name from step 3. 
+#Execute the queries separately. E.g. via phpMyAdmin or the MySQL console. All imports are optional except the [[#Players]] import.
+
+=== Imports ===
 Note: The player import is required, while all others are optional.
 
-=== Players
+==== Players ====
 ```SQL
 INSERT IGNORE INTO `lb-players` (playername) SELECT DISTINCT name FROM bbusers;
 ```
 
-=== Destroyed Blocks
+==== Destroyed Blocks ====
 ```SQL
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, playerid, type, data, x, y, z
@@ -25,7 +27,7 @@ INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
 WHERE action = 1 AND world = 0;
 ```
 
-=== Placed Blocks
+==== Placed Blocks ====
 ```SQL
 INSERT INTO `lb-main` (date, playerid, type, data, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, playerid, type, data, x, y, z
@@ -35,7 +37,7 @@ INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
 WHERE action = 2 AND world = 0;
 ```
 
-=== Flint and Steel Usage
+==== Flint and Steel Usage ====
 ```SQL
 INSERT INTO `lb-main` (date, playerid, type, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, playerid, 51, x, y, z
@@ -45,7 +47,7 @@ INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
 WHERE action = 15 AND world = 0;
 ```
 
-=== Burned blocks
+==== Burned blocks ====
 ```SQL
 INSERT IGNORE INTO `lb-players` (playername) VALUES ('Fire');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
@@ -54,7 +56,7 @@ FROM bbdata
 WHERE action = 20 AND world = 0;
 ```
 
-=== TNT
+==== TNT ====
 ```SQL
 INSERT IGNORE INTO `lb-players` (playername) VALUES ('TNT');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
@@ -64,7 +66,7 @@ WHERE action = 16 AND world = 0;
 ```
 
 
-=== Creeper
+==== Creeper ====
 ```SQL
 INSERT IGNORE INTO `lb-players` (playername) VALUES ('Creeper');
 INSERT INTO `lb-main` (date, playerid, replaced, data, x, y, z)
@@ -73,7 +75,7 @@ FROM bbdata
 WHERE action = 17 AND world = 0;
 ```
 
-=== Sign texts
+==== Sign texts ====
 ```SQL
 INSERT INTO `lb-main-sign` (id, signtext)
 SELECT lb.id, REPLACE(bb.data, '`', '\\0')
@@ -83,7 +85,7 @@ INNER JOIN `lb-players` ON bbusers.name = `lb-players`.playername
 LEFT JOIN `lb-main` AS lb USING (x, y, z) WHERE (lb.type = '63' OR lb.type = '68') AND bb.action = 13 AND bb.world = 0;
 ```
 
-=== Chest Access (only opening of a container)
+==== Chest Access (only opening of a container) ====
 ```SQL
 INSERT INTO `lb-main` (date, playerid, replaced, type, x, y, z)
 SELECT FROM_UNIXTIME(date) AS date, playerid, type AS replaced, type, x, y, z
