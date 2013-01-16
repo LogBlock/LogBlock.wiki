@@ -57,12 +57,13 @@ try {
 ```
 Modify the params as you need. The variables expedient to manipulate are:
 
+=== Parameters ===
 * BlockChangeType
-* int limit
+* int limit - The maximum size of the result set, use -1 for a result set with no length restriction
 * int minutes
 * int radius
 * Location loc
-* Order order
+* Order order - The order in which you want the result set to be returned, default is Order.DESC
 * List<String> players
 * boolean excludePlayersMode
 * boolean coords
@@ -84,7 +85,7 @@ You have to specify the columns you need (otherwise they'll get filled with `0` 
 Most act like the in game parameters. For further understanding, have a look at the source:
 [[https://github.com/LogBlock/LogBlock/blob/master/src/main/java/de/diddiz/LogBlock/QueryParams.java]]
 
-== How to do rollbacks: ==
+=== Rollingback changes ===
 
 ```java
 LogBlock logblock = getServer().getPluginManager().getPlugin("LogBlock");
@@ -99,11 +100,7 @@ try {
     // Do nothing or throw an error if you want
 }
 ```
-The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!). 
-
-== How write own listeners ==
-
-_Not implemented yet, but a later implementation will work with queuing blocks_
+The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!).
 
 == Example King Midas Plugin ==
 ```java
