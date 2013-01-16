@@ -1,1 +1,1 @@
-#REDIRECT [[Log Import]]
+This page has been moved! Please see [[Log Import]].
