@@ -88,6 +88,10 @@ The players listed there won't get logged. Not recommended to use!
 
 These blocks are ignored for logging. Not recommended, except you don't use rollbacks. **Air (`0`) must be there.**
 
+    logPlayerInfo: false
+
+Set to true to log player online time, time of first and last login, and IP address of last login.
+
 ## Rollback
 
     replaceAnyway:
