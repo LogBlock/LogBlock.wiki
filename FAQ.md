@@ -11,7 +11,10 @@ Set `'version'` in config to `'1.57'`
 ## 2012-08-10 13:21:15 [SEVERE] [LogBlock Updater] Error:
 com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Table 'bukkit.lb-world' doesn't exist
 The table 'lb-world' doesn't exist in your LogBlock setup. For each table that does exist, run these commands in SQL (may take a while, run them each separately). After doing so set `'version'` in config.yml to `'1.57'` and your SQL has been 'updated'. _Note that if you already have modified your columns to allow for large enough integers, just update the config and don't worry about the table alteration._
-``ALTER TABLE `<name>` MODIFY x MEDIUMINT NOT NULL`` ``ALTER TABLE `<name>` MODIFY y SMALLINT NOT NULL`` ``ALTER TABLE `<name>` MODIFY z MEDIUMINT NOT NULL``
+
+    ALTER TABLE `<name>` MODIFY x MEDIUMINT NOT NULL
+    ALTER TABLE `<name>` MODIFY y SMALLINT NOT NULL
+    ALTER TABLE `<name>` MODIFY z MEDIUMINT NOT NULL
 
 ## [LogBlock Consumer] Queue overloaded. Size: <number>
 This means that the amount of blocks in the queue is higher than that of which can be processed and written into the database. The changes **aren't** lost, even if the server stops! Only a server crash will lead to the loss of the queue. The following are possible causes and solutions for this issue:
@@ -40,6 +43,17 @@ This shouldn't happen. Please open an issue ticket (click Issues above!) with th
 * Where your database is hosted in relation to your server (same machine, remote, etc)
 * Your database schema
 
+## [LogBlock] Your server reached 65000 players ...
+Your server has just reached more than 65000 players logging in to it. The original database table scheme was designed to fit 65535 entries, so you may soon run into the problem where LogBlock will not log new users. To prevent this, you should update your database scheme asap:
+
+    USE minecraft;
+    ALTER TABLE lb-players CHANGE playerid playerid INT UNSIGNED NOT NULL;
+    ALTER TABLE lb-chat CHANGE playerid playerid INT UNSIGNED NOT NULL;
+    ALTER TABLE lb-<world> CHANGE playerid playerid INT UNSIGNED NOT NULL;
+    ALTER TABLE lb-<world>-kills CHANGE killer killer INT UNSIGNED NOT NULL;
+    ALTER TABLE lb-<world>-kills CHANGE victim victim INT UNSIGNED NOT NULL;
+
+
 # Errors
 
 ## [LogBlock] Failed to fetch connection.
@@ -56,6 +70,7 @@ Make sure worldTables and worldTables have an equal count of entries and do actu
 
 ## MysqlDataTruncation: Data truncation: Out of range value for column 'x' at row 1
 Your world has a larger radius than 32,767 blocks. You need to either limit the map to a radius of 32k blocks, or change the data types of the columns x and z from SMALLINT to MEDIUMINT, which allows you a radius of 8,388,607 blocks. If that wouldn't be enough you can also use INT (radius of 2,147,483,647 blocks). This will result in a larger database size.
+
     SQL
     USE `minecraft`;
     ALTER TABLE `lb-world` MODIFY x MEDIUMINT NOT NULL;
@@ -63,6 +78,7 @@ Your world has a larger radius than 32,767 blocks. You need to either limit the 
 
 ## MySQLIntegrityConstraintViolationException: Duplicate entry '<number>' for key PRIMARY
 Likely your MySQL server crashed recently, thus, your database is corrupted. In most cases this is fixable by executing the following SQL commands: (replace <table> with the actual name of the table. If you are not sure which table is corrupted, execute for all tables, it won't hurt. Best to shut the server down before.)
+
     SQL
     REPAIR TABLE `<table>`;
     ANALYZE TABLE `<table>`;
