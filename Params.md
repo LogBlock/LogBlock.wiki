@@ -13,7 +13,7 @@ Location
 
 * `loc [x]:[y]:[z]` | `location [x]:[y]:[z]` (v1.51+)
     > Specify a single block.<br/>
-    > You can use `:` or ` ` to seperate, like `loc 45 -12 64` or `loc -123:265:70` <br />
+    > You can use colons or spaces to seperate, like `loc 45 -12 64` or `loc -123:265:70` <br />
 
 * `world [worldname]`
 
