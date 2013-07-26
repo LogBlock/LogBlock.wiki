@@ -1,37 +1,75 @@
 Params are used in most commands to define the search parameters. For console use, every time world must be specified (direct or using last) and area and selection aren’t available. You can escape a word which would normally be caught as keyword using double quotes (`"`), e.g: <br />
 `/lb world "world"`
 
-* `player [name1] <name2> <name3> ...`
-
-    > To look after one or more players, also environment players like Fire or LavaFlow
-
+Location
+===
 * `area <radius>`
 
-    > To only look after near block changes. The area has a square shape. If no radius is specified, the default radius will be used (lookup.defaultDist). A radius of 0 stands for a single block and is used for tool queries.
+    > To only search for near block changes. The area has a square shape. If no radius is specified, the default radius will be used (lookup.defaultDist). A radius of 0 stands for a single block and is used for tool queries.
 
-* `selection`, `sel`
+* `sel` | `selection`
 
-    > To look only inside the current WorldEdit selection. Works only for cuboid selections.
+    > To search only inside the current WorldEdit selection. Works only for cuboid selections.
 
-* `block [type1] <type2> <type3> ..., type [type1] <type2> <type3> ...`
+* `loc [x]:[y]:[z]` | `location [x]:[y]:[z]` (v1.51+)
+    > Specify a single block.<br/>
+    > You can use `:` or ` ` to seperate, like `loc 45 -12 64` or `loc -123:265:70` <br />
 
-    > To look only for certain block typed
+* `world [worldname]`
+
+    > Selects the world. Required for console commands. Allows to look up in a specific world.<br/>
+    > Default is the current world.
+
+Type
+===
+_What to search for. Can not be combined._
+* `all`
+    > Looks up all **blocks** (including actions) and `chestaccess`
 
 * `created`, `destroyed`
 
-    > To look only for block creations/breaks
-
-* `chestaccess`
-
-    > To look only for chestaccesses
+    > To search only for **block** creations/breaks<br/>
+    > Without any type given, it will search for created and destroyed blocks.
 
 * `kills`
 
-    > Looks up kills assuming it is enabled in the config
+    > Looks up only kills assuming it is enabled in the config
 
-* `since [timespec]`, `time [timespec]`
+    * `killer [name1] {<name2>}`, `victim [name1] {<name2>}`
 
-    > To look only for block changes newer than the specified time. Accepted syntax’s are: <br />
+        > To search only for kills where the given player was the killer/victim.<br/>
+        > Use `!name` to search for all players except the given.
+
+    * ~~`weapon [material]`~~
+
+        > _Search for kills by weapon, seems to be broken_
+
+* `chestaccess`
+
+    > To search only for chestaccesses
+
+* `chat`
+
+    > Search chat only. You can use the params `player`, `since`, `before` and `search`.
+    * `search`, `match`
+
+        > Search the chat history for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html.
+
+        > Example: <br />
+        > `/lb chat player diddiz search home` <br />
+        > or <br />
+        > `/lb chat player diddiz search tree home` <br />
+        > Will search for all messages by player diddiz containing the words tree OR home. <br />
+        > `/lb chat player diddiz search +tree +home` <br />
+        > Same as previous, but both words have to appear. <br />
+        > `/lb chat player diddiz search tree -home` <br />
+        > Find all with tree but without home. <br />
+
+Time
+===
+* `since [timespec]` | `time [timespec]`
+
+    > To search only for block changes newer than the specified time. Accepted syntax’s are: <br />
 LB time format: `4 minutes`, `5 hours`, `6 days` <br />
 BB time format: `4m5h6d`, `5d40m`, `7m` <br />
 DateTime: `12:00:00`, `22.05.2011`, `22.05.2011` `12:00:00` <br />
@@ -39,27 +77,37 @@ DateTime: `12:00:00`, `22.05.2011`, `22.05.2011` `12:00:00` <br />
 
 * `before [timespec]`
 
-    > To look only for block changes older than specified time. Same format like since param. You can use since and before together to define a timespam.
+    > To search only for block changes older than specified time. Same format like since param. You can use since and before together to define a time span.
 
+Filter
+===
+* `player [name1] {<name2>}`
+
+    > To search for one or more players, also environment players like Fire or LavaFlow
+    > Use `!name` to search for all players except name
+
+* `block [material1] <material2> <material3> ..., type [material1] <material2> <material3> ...`
+
+    > To search only for certain block type
+
+Results
+===
 * `limit [count]`
 
     > How many rows to show. Default is 15.
 
-* `sum [none|blocks|players]`
+* `sum [n<one>|b<locks>|p<layers>]`
 
     > To sum up the result. none is default. none means all single block changes are listed, block means to group by block types and players to group by players.
 
-* `world [worldname]`
-
-    > Selects the world. Required for console commands. Allows to look up in a different world.
-
 * `asc`, `desc`
 
-    > Change the order of displayed log.
+    > Set the order of displayed log ascending/descending. 
 
 * `coords`
 
-    > Displays also block coordinates. Only affects look up and writelogfile commands.
+    > Displays also block coordinates. Only affects look up and writelogfile commands.<br/>
+    > This parameter is required to use the `/lb tp` command.
 
 * `silent`
 
@@ -71,27 +119,3 @@ DateTime: `12:00:00`, `22.05.2011`, `22.05.2011` `12:00:00` <br />
 `/lb player diddiz` Displays blockchanges from of diddiz <br />
 `/lb last area` Displays blockchanges of player diddiz within default radius <br />
 `/lb rollback last` Rolls back blockchanges of player diddiz within default radius. <br />
-
-* `chat`
-
-    > Switch to chat lookup mode. You can use the params `player`, `since`, `before` and `search`.
-
-
-* `search`, `match`
-
-    > Search the chat table for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html.
-
-    > Example: <br />
-    > `/lb chat player diddiz search home` <br />
-    > or <br />
-    > `/lb chat player diddiz search tree home` <br />
-    > Will search for all messages by player diddiz containing the words tree OR home. <br />
-    > `/lb chat player diddiz search +tree +home` <br />
-    > Same as previous, but both words have to appear. <br />
-    > `/lb chat player diddiz search tree -home` <br />
-    > Find all with tree but without home. <br />
-
-* `loc`, `location` (v1.51+)
-    > Specify a single block, like `loc 45 -12 64` or `loc -123:265:70` <br />
-
-
