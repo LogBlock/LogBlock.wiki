@@ -86,7 +86,7 @@ Filter
     > To search for one or more players, also environment players like Fire or LavaFlow
     > Use `!name` to search for all players except name
 
-* `block [material1] <material2> <material3> ..., type [material1] <material2> <material3> ...`
+* `block [material1] {<material2>}, type [material1] {<material2>}`
 
     > To search only for certain block type
 
