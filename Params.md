@@ -109,6 +109,8 @@ Results
     > Displays also block coordinates. Only affects look up and writelogfile commands.<br/>
     > This parameter is required to use the `/lb tp` command.
 
+Other
+===
 * `silent`
 
     > No questions and displayed messages are reduces to a minimum.
