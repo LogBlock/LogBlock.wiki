@@ -51,7 +51,7 @@ _What to search for. Can not be combined._
 * `chat`
 
     > Search chat only. You can use the params `player`, `since`, `before` and `search`.
-    * `search`, `match`
+    * `search` | `match`
 
         > Search the chat history for some words. Refers to http://dev.mysql.com/doc/refman/5.0/en/fulltext-boolean.html.
 
@@ -86,7 +86,7 @@ Filter
     > To search for one or more players, also environment players like Fire or LavaFlow
     > Use `!name` to search for all players except name
 
-* `block [material1] {<material2>}, type [material1] {<material2>}`
+* `block [material1] {<material2>}` | `type [material1] {<material2>}`
 
     > To search only for certain block type
 
