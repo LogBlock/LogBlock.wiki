@@ -83,8 +83,9 @@ Filter
 ===
 * `player [name1] {<name2>}`
 
-    > To search for one or more players, also environment players like Fire or LavaFlow
-    > Use `!name` to search for all players except name
+    > To search for one or more players, also environment players like Fire or LavaFlow <br />
+    > Use `!name` to search for all players except name <br />
+    > If you specify a partial name, LogBlock will try to guess who you mean from the players currently on the server. Use ````"name"```` to override this (e.g. to search for "Fire" while the player "Firefly" is online)
 
 * `block [material1] {<material2>}` | `type [material1] {<material2>}`
 
