@@ -79,6 +79,10 @@ There are three log levels:
 
 3) ANIMALS - Logs every kill
 
+    logEnvironmentalKills
+
+Set this to ````true```` to log kills not directly caused by other entities.  Examples include burning to death, falling, and suffocation.
+
     hiddenPlayers: []
 
 The players listed there won't get logged. Not recommended to use!
@@ -127,6 +131,12 @@ ID's for items to be given to player when tools are summoned. Ensure `toolblockI
     toolBlockQuery: area 0 all sum none limit 15 desc
 
 Queries to be performed upon use of tool. For information on forming these, see the [[params]] page.
+
+## Safety
+
+    id.check
+
+Set this to ````true```` to log all blocks, even those with id numbers beyond those normally used my minecraft e.g. mods.
 
 ## Questioner
 
