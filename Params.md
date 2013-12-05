@@ -14,6 +14,7 @@ Location
 * `loc [x]:[y]:[z]` | `location [x]:[y]:[z]` (v1.51+)
     > Specify a single block.<br/>
     > You can use colons or spaces to seperate, like `loc 45 -12 64` or `loc -123:265:70` <br />
+    > You can combine ````loc```` and ````area```` to get the area around a set of coordinates, as long as ````loc```` is specified first
 
 * `world [worldname]`
 
@@ -22,13 +23,13 @@ Location
 
 Type
 ===
-_What to search for. Can not be combined._
+_What to search for. Can not be combined.  The default for lookups is ````both```` and the default for rollbacks is ````all````_
 * `all`
-    > Looks up all **blocks** (including actions) and `chestaccess`
+    > Looks up all **blocks** (including actions) and `chestaccess` and mechanism interactions
 
-* `created`, `destroyed`
+* `created`, `destroyed`, `both`
 
-    > To search only for **block** creations/breaks<br/>
+    > To search only for **block** creations/breaks or both<br/>
     > Without any type given, it will search for created and destroyed blocks.
 
 * `kills`
@@ -89,7 +90,8 @@ Filter
 
 * `block [material1] {<material2>}` | `type [material1] {<material2>}`
 
-    > To search only for certain block type
+    > To search only for certain block type<br />
+    > Use `!material1` to search for all blocks except material1<br />
 
 Results
 ===
