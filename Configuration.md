@@ -136,7 +136,7 @@ Queries to be performed upon use of tool. For information on forming these, see 
 
     id.check
 
-Set this to ````true```` to log all blocks, even those with id numbers beyond those normally used my minecraft e.g. mods.
+Set this to ````false```` to log all blocks, even those with id numbers beyond those normally used by minecraft e.g. mods.
 
 ## Questioner
 
