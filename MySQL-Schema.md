@@ -1,4 +1,3 @@
-
 ```SQL
 CREATE TABLE `lb-players` (
     playerid SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -62,6 +61,9 @@ CREATE TABLE `lb-world-kills` (
     killer SMALLINT UNSIGNED,
     victim SMALLINT UNSIGNED NOT NULL,
     weapon SMALLINT UNSIGNED NOT NULL,
+    x SMALLINT NOT NULL,
+    y TINYINT UNSIGNED NOT NULL,
+    z SMALLINT NOT NULL,
     PRIMARY KEY (id)
 );
 ```
