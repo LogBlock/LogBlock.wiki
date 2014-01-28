@@ -1,4 +1,4 @@
-== How to log own block changes ==
+## How to log own block changes
 
 Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jar to the classpath.
 
@@ -30,10 +30,10 @@ Now you can queue blocks from everywhere in your code (for example):
 lbconsumer.queueBlockBreak(event.getPlayer().getName(), event.getClickedBlock().getState());
 ```
 
-To get a list of all queue methods have a look at the javadoc: +
+To get a list of all queue methods have a look at the javadoc:
 [[http://diddiz.insane-architects.net/LogBlock/doc/de/diddiz/LogBlock/Consumer.html#method_summary]]
 
-== How to get block history from LogBlock ==
+## How to get block history from LogBlock
 ```java
 LogBlock logblock = (LogBlock)getServer().getPluginManager().getPlugin("LogBlock");
 QueryParams params = new QueryParams(logblock);
@@ -57,7 +57,7 @@ try {
 ```
 Modify the params as you need. The variables expedient to manipulate are:
 
-=== Parameters ===
+### Parameters
 * BlockChangeType
 * int limit - The maximum size of the result set, use -1 for a result set with no length restriction
 * int minutes
@@ -85,7 +85,7 @@ You have to specify the columns you need (otherwise they'll get filled with `0` 
 Most act like the in game parameters. For further understanding, have a look at the source:
 [[https://github.com/LogBlock/LogBlock/blob/master/src/main/java/de/diddiz/LogBlock/QueryParams.java]]
 
-=== Rollingback changes ===
+### Rollingback changes
 
 ```java
 LogBlock logblock = getServer().getPluginManager().getPlugin("LogBlock");
@@ -102,13 +102,13 @@ try {
 ```
 The third parameter defines whether the rollback is performed async or snyc (true for async), so if you need to wait until the rollback has finished, use true and run the whole code in an own thread (or you'll freeze the server!).
 
-== Consumer filtering and manipulation ==
+## Consumer filtering and manipulation
 Some functions of the Consumer can now be modified before they are logged (currently only Block logging is implemented). This functionality will not work however unless the server operator enables the calling of PreLogEvents.
 
-=== BlockChangePreLogEvent ===
+### BlockChangePreLogEvent
 This event can be cancelled, thus, by using this you can filter out certain results with your plugin, for example you can cancel the logging of blocks in a spleef arena which gets reverted after every game.
 
-== Example King Midas Plugin ==
+## Example King Midas Plugin
 ```java
 public class KingMidas extends JavaPlugin
 {
