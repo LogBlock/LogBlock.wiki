@@ -153,49 +153,86 @@ Toggles whether LogBlock will ask `Are you sure?` before doing something. **REQU
 
 The table this world is logged into.
 
-    logBlockCreations: true
-    logBlockDestroyings: true
+## logging
+
+    BLOCKPLACE: true
+    BLOCKBREAK: true
 
 Should be self-explanatory, includes bucket usage and blocks washed away.
 
-    logFire: false
+    FIRE: false
 
 Logs burned blocks. Not as the player who started the fire, but as `Fire`.
 
-    logExplosions: false
+    TNTEXPLOSION: false
+    MISCEXPLOSION: false
+    CREEPEREXPLOSION: false
+    GHASTFIREBALLEXPLOSION: false
 
-Logs exploded blocks, regardless of whether TNT, a creeper or a ghast caused the explosion. Logged as `TNT`, `Creeper` and `Ghast`.
+Logs exploded blocks, Logged as `TNT`, `Creeper` and `Ghast`.
 
-    logLeavesDecay: false
+    LEAVESDECAY: false
 
 Logs decayed leaves as `LeavesDecay`. Warning: Will cause rapid expansion of database.
 
-    logSignTexts: false
+    SIGNTEXT: false
 
 Logs the text of placed signs as additional info.
 
-    logChestAccess: false
+    CHESTACCESS: false
 
 Logs what someone took from, or put into a chest, dispenser or furnace. Contrary to popular belief, this does **not** require the infamous Spout plugin.
 
-    logKills: false
+    KILL: false
 
 Logs kills. Only for statistical use, there is currently no way to lookup via commands.
 
-    logChat: false
+    CHAT: false
 
 Logs chat and commands. Only for statistical use, there is currently no way to lookup via commands.
 
-    logButtonsAndLevers: true
+    SWITCHINTERACT: true
+    DOORINTERACT: false
 
-Log pressed buttons and switched levers. Cannot currently be rolled back.
+Log pressed buttons, doors and switched levers. Cannot currently be rolled back.
 
-    logWaterFlow: false
-    logLavaFlow: false
+    WATERFLOW: false
+    LAVAFLOW: false
 
 Log water and lava movement as well as cobble and obsidian block creation by liquids. Warning: Will cause rapid expansion of database. Logged as `WaterFlow` and `LavaFlow`.
 
-    logSnowForm: false
-    logSnowFade: false
+    SNOWFORM: false
+    SNOWFADE: false
 
 Log snow and ice block created by weather or destroyed by heat sources like lava, fire and torches. Logged as `SnowForm` and `SnowFade`.
+
+    CAKEEAT: false
+
+Log when cake gets eaten.
+
+    ENDERMEN: false
+
+Log when an Enderman steals blocks.
+
+    BONEMEALSTRUCTUREGROW: false
+    COMPARATORINTERACT: false
+    CREATURECROPTRAMPLE: false
+    CROPTRAMPLE: false
+    DIODEINTERACT: false
+    ENDERDRAGON: false
+    GRASSGROWTH: false
+    LOCKEDCHESTDECAY: false
+    MUSHROOMSPREAD: false
+    MYCELIUMSPREAD: false
+    NATURALSTRUCTUREGROW: false
+    NOTEBLOCKINTERACT: false
+    PRESUREPLATEINTERACT: false
+    TNTMINECARTEXPLOSION: false
+    TRIPWIREINTERACT: false
+    VINEGROWTH: false
+    WITHER: false
+    WITHER_SKULL: false
+    WORLDEDIT: false
+
+_(description missing)_
+   
