@@ -10,7 +10,7 @@ Set `'version'` in config to `'1.57'`
 
 ## [WARNING] [LogBlock Updater] ````playername```` not found - giving UUID of ````noimport_playername````
 The updater couldn't find out the UUID for the given name.  This is probably because in the meantime, the player has changed their name.  The player's old record has been given a dummy UUID.
-Nothing will crash or become corrupt because of this, but if the player rejoins the server, they will be given a new record with their new name.  All old actions they have logged will be listed under their old name permanently, while actions logged from now on will use their current name.
+Nothing will crash or become corrupt because of this, but if the player rejoins the server, they will be given a new record with their new name.  All old actions they have logged will be listed under their old name permanently, while actions logged from now on will use their current name, whatever they change it to.
 
 ## [SEVERE] [LogBlock Updater] Error:
 com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Table 'bukkit.lb-world' doesn't exist
