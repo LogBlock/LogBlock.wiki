@@ -31,7 +31,7 @@ lbconsumer.queueBlockBreak(event.getPlayer().getName(), event.getClickedBlock().
 ```
 
 To get a list of all queue methods have a look at the javadoc:
-[[http://diddiz.insane-architects.net/LogBlock/doc/de/diddiz/LogBlock/Consumer.html#method_summary]]
+[[https://logblock.github.io/LogBlock/de/diddiz/LogBlock/Consumer.html#method.summary]]
 
 ## How to get block history from LogBlock
 ```java
