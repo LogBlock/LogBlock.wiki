@@ -12,6 +12,8 @@ Set `'version'` in config to `'1.57'`
 The updater couldn't find out the UUID for the given name.  This is probably because in the meantime, the player has changed their name.  The player's old record has been given a dummy UUID.
 Nothing will crash or become corrupt because of this, but if the player rejoins the server, they will be given a new record with their new name.  All old actions they have logged will be listed under their old name permanently, while actions logged from now on will use their current name, whatever they change it to.
 
+See [[this page|Converting-a-pre-existing-database-to-use-UUIDs]] for more details
+
 ## [SEVERE] [LogBlock Updater] Error:
 com.mysql.jdbc.exceptions.jdbc4.MySQLSyntaxErrorException: Table 'bukkit.lb-world' doesn't exist
 The table 'lb-world' doesn't exist in your LogBlock setup. For each table that does exist, run these commands in SQL (may take a while, run them each separately). After doing so set `'version'` in config.yml to `'1.57'` and your SQL has been 'updated'. _Note that if you already have modified your columns to allow for large enough integers, just update the config and don't worry about the table alteration._
