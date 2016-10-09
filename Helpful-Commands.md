@@ -9,7 +9,7 @@
 * `/lb rb player <name> since <timespec>`
 
     > Replacement for the old `/lb rollback player <name> <timespec>`.
-* `/lb rb player creeper area 10`
+* `/lb rb mob creeper area 10`
 
     > Rolls back a creeper explosion.
 
