@@ -86,7 +86,6 @@ Filter
 
     > To search for one or more players, also environment players like Fire or LavaFlow <br />
     > Use `!name` to search for all players except name <br />
-    > If you specify a partial name, LogBlock will try to guess who you mean from the players currently on the server. Use ````"name"```` to override this (e.g. to search for "Fire" while the player "Firefly" is online)
 
 * `block [material1] {<material2>}` | `type [material1] {<material2>}`
 
@@ -114,6 +113,11 @@ Results
 
 Other
 ===
+* `force`
+
+    > Enforces replacing the block on rollback / redo even if it does not have the expected type.
+    > This allows to change blocks that were modified later by other players or not logged actions.
+
 * `silent`
 
     > No questions and displayed messages are reduces to a minimum.
