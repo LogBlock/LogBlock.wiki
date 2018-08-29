@@ -117,6 +117,7 @@ Other
 
     > Enforces replacing the block on rollback / redo even if it does not have the expected type.
     > This allows to change blocks that were modified later by other players or not logged actions.
+    > However this will never rollback blocks that are blacklisted in the config.
 
 * `silent`
 
