@@ -32,6 +32,12 @@ _What to search for. Can not be combined.  The default for lookups is ````both``
     > To search only for **block** creations/breaks or both<br/>
     > Without any type given, it will search for created and destroyed blocks.
 
+* `entities [type1] {<type2>}`
+
+    > To search for **entity** creations and kills<br/>
+    > Without any type given, it will search all entities.<br/>
+    > **Searching for entities cannot be combined with searching for blocks.**
+
 * `kills`
 
     > Looks up only kills assuming it is enabled in the config
