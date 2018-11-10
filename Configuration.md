@@ -53,8 +53,10 @@ The consumer will run until the queue is empty or `timePerRun` is exeeded. The d
     auto:
     - world "world" before 365 days all
     - world "world" player lavaflow waterflow leavesdecay before 7 days all
+    - world "world" entities before 365 days
     - world world_nether before 365 days all
     - world world_nether player lavaflow ghast before 7 days all
+    - world world_nether entities before 365 days
     - world "world" player Notch all
 
 All listed lines will be used as params for auto clearlog commands. You can use all commands that work in console. **You always have to specify the world.** Remember `all` means block place, break and chest access. More info about parameters can be found on the [[params]] page.
@@ -88,7 +90,9 @@ Set this to ````true```` to log kills not directly caused by other entities.  Ex
 The players listed there won't get logged. Not recommended to use!
 
     hiddenBlocks:
-    - 0
+    - AIR
+    - CAVE_AIR
+    - VOID_AIR
 
 These blocks are ignored for logging. Not recommended, except you don't use rollbacks. **Air (`0`) must be there.**
 
@@ -99,19 +103,17 @@ Set to true to log player online time, time of first and last login, and IP addr
 ## Rollback
 
     replaceAnyway:
-    - 8 //Water
-    - 9 //Water
-    - 10 //Lava
-    - 11 //Lava
-    - 51 //Fire
+    - LAVA
+    - WATER
+    - FIRE
+    - GRASS_BLOCK
 
 By default, these are blocks that are considered to spread naturally. These are blocks that _will_ be replaced at rollback.
 
     dontRollback:
-    - 10 //Lava
-    - 11 //Lava
-    - 46 //TNT
-    - 51 //Fire
+    - LAVA
+    - TNT
+    - FIRE
 
 By default, these are blocks that are considered harmful and shouldn't be spawned again. Upon rollback, if they were destroyed, they _won't_ be placed back in the world.
 
@@ -122,8 +124,8 @@ By default, these are blocks that are considered harmful and shouldn't be spawne
 
 Default values for parameters `area` and `time`.
 
-    toolblockID: 7 //Bedrock
-    toolID: 270 //Wood pickaxe
+    toolblockID: BEDROCK
+    toolID: WOODEN_PICKAXE
 
 ID's for items to be given to player when tools are summoned. Ensure `toolblockID` is the ID of a block and `toolID` is the ID of an item.
 
@@ -145,7 +147,7 @@ Set this to ````false```` to log all blocks, even those with id numbers beyond t
     askRollbacks: true
     askClearLogAfterRollback: true
 
-Toggles whether LogBlock will ask `Are you sure?` before doing something. **REQUIRES LOGBLOCK QUESTIONER TO BE INSTALLED!**
+Toggles whether LogBlock will ask `Are you sure?` before doing something.
 
 # World Config
 
