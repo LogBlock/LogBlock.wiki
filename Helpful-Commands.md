@@ -1,6 +1,14 @@
 * `/lb sum p`
 
-    > Replacement for the old `/lb world`.
+    > List all players and how many blocks they changed.
+
+* `/lb sum p since 1d`
+
+    > List all players and how many blocks they changed in the last 24 hours.
+
+* `/lb player <name> sum blocks`
+
+    > Sums up all blocks a player has changed.
 
 * `/lb lookup block fire created radius 20`*
 
