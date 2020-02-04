@@ -1,6 +1,7 @@
 ```SQL
 CREATE TABLE `lb-players` (
     playerid SMALLINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    UUID varchar(36) NOT NULL,
     playername varchar(32) NOT NULL,
     firstlogin DATETIME NOT NULL,
     lastlogin DATETIME NOT NULL,
