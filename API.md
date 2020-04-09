@@ -1,3 +1,24 @@
+## Maven Repo
+
+To include LogBlock in your Maven Project follow this example:
+
+```<repositories>
+    <repository>
+        <id>md_5-repo</id>
+        <url>https://repo.md-5.net/content/repositories/public/</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>de.diddiz</groupId>
+        <artifactId>logblock</artifactId>
+        <version>VERSION</version>
+        <scope>provided</scope>
+    </dependency>
+</dependencies>``
+
+
 ## How to log own block changes
 
 Make sure you added a recent version of LogBlock (v0.14 +) as external library/jar or whatever this is called in your IDE. You don't have to add LogBlock.jar to the classpath.
