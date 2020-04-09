@@ -16,7 +16,7 @@ To include LogBlock in your Maven Project follow this example:
         <version>VERSION</version>
         <scope>provided</scope>
     </dependency>
-</dependencies>``
+</dependencies>```
 
 
 ## How to log own block changes
