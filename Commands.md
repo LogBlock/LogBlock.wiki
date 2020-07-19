@@ -86,3 +86,12 @@ All commands listed on this page are also usable through console with the except
 
 * /lb me
     > Shows you a 'statistical' view of your block changes. Shorthand for `/lb player <you> sum blocks`
+
+* /lb entities \<params\>
+    > Look up changes to entities. Completely separate from block lookups.
+
+* /lb rb entities \<params\>
+    > Roll back changes to entities. Completely separate from block rollbacks.
+
+* /lb tb entities \<params\>
+    > Switch the toolblock to entity mode; reset to normal with /lb tb default
