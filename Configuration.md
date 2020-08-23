@@ -61,6 +61,10 @@ The consumer will run until the queue is empty or `timePerRun` is exeeded. The d
 
 All listed lines will be used as params for auto clearlog commands. You can use all commands that work in console. **You always have to specify the world.** Remember `all` means block place, break and chest access. More info about parameters can be found on the [[params]] page.
 
+    autoClearLogDelay: 5 days
+
+How often the clearlog commands should be executed. You can use any time specification that is valid for the `before` parameter. The first run starts always 5 minutes after starting the server.
+
     dumpDeletedLog: true
 
 Toggles whether to dump to a log file before deleting. The dump files are stored in `/plugins/LogBlock/dump/`. This doesn't work for a remote MySQL server. Disable if you get MySQL errors prefixed with `[LogBlock ClearLog]`.
