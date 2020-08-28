@@ -79,7 +79,8 @@ Time
     > To search only for block changes newer than the specified time. Accepted syntax’s are: <br />
 LB time format: `4 minutes`, `5 hours`, `6 days` <br />
 BB time format: `4m5h6d`, `5d40m`, `7m` <br />
-DateTime: `12:00:00`, `22.05.2011`, `22.05.2011` `12:00:00` <br />
+DateTime: `12:00:00`, `22.05.2011`, `22.05.2011 12:00:00` <br />
+DateTime format: `dd.MM.yyyy HH:mm:ss`
 (for a date without a time 0 am is assumed, for a time without date the current date) <br />
 
 * `before [timespec]`
