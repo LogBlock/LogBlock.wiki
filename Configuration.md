@@ -32,6 +32,11 @@ Password for the MySQL user.
 
 The database that LogBlock should use. **It _must_ be an existing database as LogBlock isn't able to create one.**
 
+    useSSL: false
+    requireSSL: false
+
+If **useSSL** is set, LogBlock prefers an encrypted connection to the database if available and if **requireSSL** is also set, it will never create an unencrypted connection. The correct values here depend on your database server setup.
+
 ## Consumer
 
     useBukkitScheduler: true
